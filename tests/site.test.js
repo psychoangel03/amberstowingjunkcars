@@ -56,6 +56,13 @@ test("customers can submit reviews and choose English or Spanish", () => {
   assert.match(client, /fetch\("\/api\/reviews", \{ method: "POST"/);
   assert.match(client, /localStorage\.setItem\("ambers-language"/);
   assert.match(client, /¿Necesitas vender tu/);
+  assert.match(client, /const spanishCopy = \{/);
+  for (const phrase of ["Cómo funciona", "Área de servicio", "Vende tu auto chatarra", "Ayuda de remolque", "Hablemos de tu", "Asistencia de remolque", "Los Ángeles", "Número de teléfono", "Solicitar una llamada", "Saltar al contenido"]) {
+    assert.ok(client.includes(phrase), `Missing Spanish site translation: ${phrase}`);
+  }
+  assert.match(client, /document\.title = selected === "es"/);
+  assert.match(client, /document\.documentElement\.lang = selected/);
+  assert.match(client, /originalText\.get\(node\)/);
 });
 
 test("black red white palette and responsive reduced-motion rules are present", () => {
