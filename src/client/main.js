@@ -103,7 +103,7 @@ const spanishCopy = {
   "Skip to content": "Saltar al contenido", "Junk car inquiries · Straight answers": "Consultas sobre autos chatarra · Respuestas claras",
   "Call:": "Llama:", "Owner: add phone number": "Propietario: agregue el teléfono", "Menu": "Menú", "Close": "Cerrar",
   "How it works": "Cómo funciona", "Service area": "Área de servicio", "Sell Your Junk Car": "Vende tu auto chatarra", "Towing Help": "Ayuda de remolque", "Contact": "Contacto",
-  "Junk car pickup inquiries": "Consultas para recoger autos chatarra", "Need to sell your": "¿Necesitas vender tu", "Sell Your Junk Car": "Vende tu auto chatarra",
+  "Junk car pickup inquiries": "Consultas para recoger autos chatarra", "Need to sell your": "¿Necesitas vender tu", "Sell Your Junk Car": "Vende tu auto chatarra", "Need to sell your junk car?": "¿Necesitas vender tu auto chatarra?", "Need to sell your junk car?": "¿Necesitas vender tu auto chatarra?", "Need to sell your ": "¿Necesitas vender tu ",
   "Towing Assistance": "Asistencia de remolque", "Contact Us": "Contáctanos", "Here when you need a hand.": "Estamos aquí cuando necesitas ayuda.",
   "LOCAL": "LOCAL", "HELP": "AYUDA", "Share your name and number.": "Comparte tu nombre y teléfono.", "We’ll contact you about your inquiry.": "Te contactaremos sobre tu consulta.",
   "JUNK CAR INQUIRIES": "CONSULTAS SOBRE AUTOS CHATARRA", "ONE STEP AT A TIME.": "PASO A PASO.", "JUNK CAR": "AUTO CHATARRA", "ASK US ABOUT": "PREGÚNTANOS SOBRE", "NEXT STEPS": "LOS SIGUIENTES PASOS", "junk car.": "auto chatarra.", "junk car?": "auto chatarra?", "Need to sell your ": "¿Necesitas vender tu ",
@@ -142,13 +142,14 @@ const applyLanguage = language => {
       node.nodeValue = original;
       continue;
     }
-    const translated = spanishCopy[original.trim()];
+    const key = original.trim();
+    const translated = spanishCopy[key] ?? spanishCopy[key.replace(/\s+/g, " ")];
     if (translated) {
       const leading = original.match(/^\s*/)?.[0] || "";
       const trailing = original.match(/\s*$/)?.[0] || "";
       node.nodeValue = leading + translated + trailing;
     } else {
-      node.nodeValue = original;
+      node.nodeValue = original.replace(/Junk car/gi, "auto chatarra").replace(/junk car/gi, "auto chatarra").replace(/Towing/gi, "Remolque").replace(/towing/gi, "remolque");
     }
   }
   document.title = selected === "es" ? "Ambers Towing — Consultas sobre autos chatarra" : "Ambers Towing — Junk Car Pickup Inquiries";
