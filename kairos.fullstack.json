@@ -1,0 +1,6 @@
+{
+  "workerModule": "dist/worker.js",
+  "assetsDir": "dist/public",
+  "healthCheckPath": "/api/health",
+  "migrationsDir": "migrations"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "818-towing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  }
+}
