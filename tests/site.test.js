@@ -84,6 +84,7 @@ test("black red white palette and responsive reduced-motion rules are present", 
   assert.match(css, /--amber:#df1f26/);
   assert.match(css, /--paper:#fff/);
   assert.match(css, /\.brand-logo\{display:block/);
+  assert.match(css, /\.site-header>\.brand\{order:3;margin-left:auto\}/);
   assert.match(css, /\.review-card-photos img/);
   assert.match(css, /@media\(max-width:760px\)/);
   assert.match(css, /@media\(max-width:420px\)/);
