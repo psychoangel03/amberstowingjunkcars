@@ -45,11 +45,15 @@ test("contact form asks only for name and phone and submits a junk-car inquiry",
 });
 
 test("reviews area does not fabricate customer endorsements", () => {
-  assert.match(html, /Vehicles, not endorsements/);
-  assert.match(html, /We don’t publish names, ratings, or testimonials without verified customer feedback/);
+  assert.match(html, /Sample content · replace before publishing/);
+  assert.match(html, /fictional placeholders for layout preview only/);
+  assert.match(html, /Sample review · Jordan M\./);
+  assert.match(html, /Sample review · Casey R\./);
+  assert.match(html, /★★★★★/);
+  assert.match(html, /★★★★☆/);
+  assert.match(html, /SAMPLE — NOT A REAL REVIEW/);
   assert.match(html, /\/images\/IMG_6837\.jpeg/);
   assert.match(html, /\/images\/IMG_6838\.jpeg/);
-  assert.doesNotMatch(html, /★★★★★|\b[1-5]\.\d\s*stars\b/i);
 });
 
 test("black red white palette and responsive reduced-motion rules are present", () => {
