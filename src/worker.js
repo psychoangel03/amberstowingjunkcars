@@ -18,6 +18,9 @@ const routes = {
     if (request.headers.get("content-type")?.toLowerCase().startsWith("multipart/form-data")) {
       let form;
       try {
+        const declaredLength = Number(request.headers.get("content-length") || 0);
+      if (declaredLength > 5.5 * 1024 * 1024) return json({ error: "Inquiry and photo uploads must total 5 MB or less." }, 413);
+      try {
         form = await request.formData();
       } catch {
         return json({ error: "Send a valid inquiry form." }, 400);
@@ -60,6 +63,7 @@ const routes = {
     if (type === "sell_car" && (!values[0] || !values[1] || !values[2])) {
       return json({ error: "Please include the vehicle year, make, and model." }, 400);
     }
+    if (photos.length && type !== "sell_car") return json({ error: "Photos can only be attached to a car-sale inquiry." }, 400);
     const id = crypto.randomUUID();
     const inquiry = await env.DB.prepare(`INSERT INTO inquiries
       (id, type, name, contact, message, vehicle_year, vehicle_make, vehicle_model, vehicle_mileage, vehicle_condition, preferred_contact, preferred_time)
