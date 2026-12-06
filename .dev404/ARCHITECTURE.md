@@ -1,31 +1,27 @@
 # Architecture
 
-Maintained by Dev404 for this build: what the product is, how it is built, and why. Keep it current when the design changes; each completed milestone adds its decisions below.
+Maintained by Dev404 for this build: what the product is, how it is built, and why. Keep it current when the design changes.
 
 ## Product spec
 
-Ambers Towing site for car purchase inquiries, car-selling information, towing requests and accident assistance; truthful placeholders replace missing business facts.
+Ambers Towing website focused on junk-car purchase inquiries in Los Angeles, San Fernando, Santa Barbara, and San Francisco. Related towing assistance is secondary. No vehicle inventory, general new/used car purchase, accident assistance, or fabricated reviews.
 
 ## Architecture
 
-Use existing plain static site, vanilla frontend JS, Cloudflare Worker API, D1 inquiry persistence, responsive accessible design.
+Plain static site, vanilla frontend JS, Cloudflare Worker API, D1 inquiry persistence, responsive accessible design.
 
 ## Data model
 
-Inquiry rows include UUID, type, name, contact, details, optional vehicle information, preferred contact/time and timestamp. Optional car-sale photos are stored as bounded JPEG/PNG/WebP blobs in the related inquiry_photos table; no uploads are accepted for other inquiry types.
+Inquiry rows include UUID, junk-car inquiry type, name, phone/contact, optional details, and timestamp. The legacy schema retains vehicle and photo columns/tables for compatibility, but the site no longer requests or accepts vehicle details or photos.
 
 ## Interfaces
 
-GET /api/health; POST /api/inquiries validates {type,name,contact,message,vehicle fields,preferredContact,preferredTime}, persists and returns JSON. Car-sale forms may use multipart form data with up to three JPEG/PNG/WebP photos (2 MB each, 5 MB combined); inquiry and photos are saved atomically. Forms post same-origin.
-
-## Milestones
-
-- [x] m1: Inquiry backend — Visitors' inquiry forms can securely submit validated leads that persist.
-- [x] m2: Brand and conversion website — Visitors can understand services and reach the correct inquiry form from a polished responsive page. (after m1)
+GET /api/health; POST /api/inquiries accepts {type: "sell_car", name, contact, message} and persists valid inquiries. Forms post same-origin; the public form requests only name and phone number.
 
 ## Decisions
 
-- 2026-12-06 · m1: Store contact details and user-supplied inquiry/vehicle basics in D1; optional photos are stored as bounded JPEG/PNG/WebP blobs with the related car-sale inquiry.
-- 2026-12-06 · m2: Use warm cream, charcoal and amber with condensed sign-painter display type, hand-drawn marks, documentary imagery and a paper texture for a distinct local garage feel.
-- 2026-12-06 · m2: Keep contact data as explicit owner-replacement placeholders rather than fabricate phone, email, hours or area.
-- 2026-12-06 · m2: Provide separate car-sale details and a shared inquiry form with service type preset by relevant calls to action.
+- 2026-12-06 · Keep contact data as explicit owner-replacement placeholder rather than fabricate a phone number.
+- 2026-12-06 · Reposition the website exclusively around junk-car inquiries; towing is supporting assistance connected to those inquiries.
+- 2026-12-06 · List Los Angeles, San Fernando, Santa Barbara, and San Francisco as stated service locations.
+- 2026-12-06 · Black, red, and white replace the prior cream-and-amber palette.
+- 2026-12-06 · Do not invent reviews; vehicle photography is presented as imagery, not customer endorsement.
