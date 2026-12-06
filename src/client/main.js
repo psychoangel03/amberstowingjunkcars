@@ -126,10 +126,14 @@ const spanishCopy = {
   "Ready to ask about a junk car?": "¿Listo para consultar sobre un auto chatarra?", "Let’s start with a call back.": "Empecemos con una llamada.", "© ": "© ", "Customer reviews": "Opiniones de clientes",
   "5 out of 5 stars": "5 de 5 estrellas", "No reviews yet. Be the first to share your experience.": "Aún no hay opiniones. Sé la primera persona en compartir tu experiencia.", "Reviews could not load. Please try again later.": "No se pudieron cargar las opiniones. Inténtalo más tarde.",
   "Thanks for reaching out. Ambers Towing will follow up using the phone number you shared.": "Gracias por comunicarte. Ambers Towing te contactará al número de teléfono que compartiste.", "Sending… ": "Enviando… ", "We couldn’t send that just now. Please try again.": "No pudimos enviarlo ahora. Inténtalo de nuevo.",
-  "Thanks! Your review has been published.": "¡Gracias! Tu opinión se publicó.", "Could not submit your review.": "No se pudo enviar tu opinión."
+  "Thanks! Your review has been published.": "¡Gracias! Tu opinión se publicó.", "Could not submit your review.": "No se pudo enviar tu opinión.",
+  "LOS ANGELES · SAN FERNANDO": "LOS ÁNGELES · SAN FERNANDO", "SANTA BARBARA · SAN FRANCISCO": "SANTA BÁRBARA · SAN FRANCISCO",
+  "Blue-gray pickup truck loaded onto a flatbed trailer": "Camioneta azul grisácea sobre un remolque de plataforma", "Light-colored hatchback with visible rear bumper scuffs": "Auto compacto claro con raspones visibles en el parachoques trasero", "Black car with significant front-end damage": "Auto negro con daños importantes en la parte delantera", "Cash for junk cars banner": "Anuncio de compra de autos chatarra", "Customer vehicle loaded for towing": "Vehículo de cliente cargado para remolque",
+  "Ambers Towing home": "Inicio de Ambers Towing", "Main navigation": "Navegación principal", "Language": "Idioma", "5 out of 5 stars": "5 de 5 estrellas"
 };
 
 const originalText = new WeakMap();
+const originalAttributes = new WeakMap();
 const applyLanguage = language => {
   const selected = language === "es" ? "es" : "en";
   document.documentElement.lang = selected;
@@ -156,6 +160,16 @@ const applyLanguage = language => {
   document.querySelector('meta[name="description"]').content = selected === "es"
     ? "Ambers Towing recibe consultas para vender autos chatarra. Servicio en Los Ángeles, San Fernando, Santa Bárbara y San Francisco."
     : "Ambers Towing helps you inquire about selling your junk car. Serving Los Angeles, San Fernando, Santa Barbara, and San Francisco.";
+  const translatedAttributes = { alt: spanishCopy, "aria-label": spanishCopy, placeholder: spanishCopy, title: spanishCopy };
+  for (const [attribute, dictionary] of Object.entries(translatedAttributes)) {
+    document.querySelectorAll(`[${attribute}]`).forEach(node => {
+      const saved = originalAttributes.get(node) || {};
+      if (!(attribute in saved)) saved[attribute] = node.getAttribute(attribute);
+      originalAttributes.set(node, saved);
+      const value = selected === "en" ? saved[attribute] : dictionary[saved[attribute]];
+      if (value) node.setAttribute(attribute, value);
+    });
+  }
   document.querySelectorAll("[data-i18n]").forEach(node => {
     const key = node.dataset.i18n;
     if (translations[selected][key]) node.innerHTML = translations[selected][key];
