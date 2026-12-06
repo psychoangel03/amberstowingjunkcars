@@ -20,9 +20,9 @@ GET /api/health; POST /api/inquiries validates {type,name,contact,message,vehicl
 
 ## Milestones
 
-- [ ] m1: Inquiry backend — Visitors' inquiry forms can securely submit validated leads that persist.
+- [x] m1: Inquiry backend — Visitors' inquiry forms can securely submit validated leads that persist.
 - [ ] m2: Brand and conversion website — Visitors can understand services and reach the correct inquiry form from a polished responsive page. (after m1)
 
 ## Decisions
 
-- None recorded yet.
+- 2026-12-06 · m1: Store only contact details and user-supplied inquiry/vehicle basics in D1; keep photo sharing for follow-up rather than inventing upload handling.

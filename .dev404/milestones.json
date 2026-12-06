@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T05:53:07.773Z",
+  "updatedAt": "2026-12-06T05:54:59.548Z",
   "milestones": [
     {
       "id": "m1",
@@ -16,7 +16,9 @@
         "npm run build succeeds"
       ],
       "dependsOn": [],
-      "status": "pending"
+      "status": "done",
+      "summary": "Added additive inquiries migration, validated POST /api/inquiries route with D1 persistence, and tests for persisted vehicle details, valid inquiry types, and invalid-input rejection. Verification e-1e093fac71cea036 passes all 5 tests; build e-2546375c60fb8d58 succeeded.",
+      "completedAt": "2026-12-06T05:54:59.548Z"
     },
     {
       "id": "m2",
