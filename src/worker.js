@@ -27,6 +27,10 @@ const routes = {
       body = Object.fromEntries(["type", "name", "contact", "message", "preferredContact", "preferredTime", "year", "make", "model", "mileage", "condition"].map(key => [key, form.get(key)]));
       body.vehicle = { year: body.year, make: body.make, model: body.model, mileage: body.mileage, condition: body.condition };
       photos = form.getAll("photos").filter(value => typeof value !== "string" && value.size > 0);
+      for (const key of ["type", "name", "contact", "message", "preferredContact", "preferredTime", "year", "make", "model", "mileage", "condition"]) {
+        const value = form.get(key);
+        if (value !== null && typeof value !== "string") return json({ error: "Inquiry fields must be text." }, 400);
+      }
       if (photos.length > 3) return json({ error: "Please attach no more than 3 photos." }, 400);
       const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
       let totalBytes = 0;
