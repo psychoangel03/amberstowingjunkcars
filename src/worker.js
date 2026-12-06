@@ -13,7 +13,30 @@ const routes = {
     return json({ ok: true });
   },
   "POST /api/inquiries": async (request, env) => {
-    const body = await readJson(request);
+    let body;
+    let photos = [];
+    if (request.headers.get("content-type")?.toLowerCase().startsWith("multipart/form-data")) {
+      let form;
+      try {
+        form = await request.formData();
+      } catch {
+        return json({ error: "Send a valid inquiry form." }, 400);
+      }
+      body = Object.fromEntries(["type", "name", "contact", "message", "preferredContact", "preferredTime", "year", "make", "model", "mileage", "condition"].map(key => [key, form.get(key)]));
+      body.vehicle = { year: body.year, make: body.make, model: body.model, mileage: body.mileage, condition: body.condition };
+      photos = form.getAll("photos").filter(value => typeof value !== "string" && value.size > 0);
+      if (photos.length > 3) return json({ error: "Please attach no more than 3 photos." }, 400);
+      const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+      let totalBytes = 0;
+      for (const photo of photos) {
+        if (!allowedTypes.has(photo.type)) return json({ error: "Photos must be JPEG, PNG, or WebP images." }, 400);
+        if (photo.size > 2 * 1024 * 1024) return json({ error: "Each photo must be 2 MB or smaller." }, 400);
+        totalBytes += photo.size;
+      }
+      if (totalBytes > 5 * 1024 * 1024) return json({ error: "Photos must total 5 MB or less." }, 400);
+    } else {
+      body = await readJson(request);
+    }
     if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Send a valid inquiry." }, 400);
     const type = clean(body.type, 20);
     const name = clean(body.name, 120);
@@ -42,7 +65,13 @@ const routes = {
       (id, type, name, contact, message, vehicle_year, vehicle_make, vehicle_model, vehicle_mileage, vehicle_condition, preferred_contact, preferred_time)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, type, name, contact, created_at`)
       .bind(id, type, name, contact, message, ...values, preferredContact, preferredTime).first();
-    return json({ ok: true, inquiry }, 201);
+    if (photos.length) {
+      const photoStatements = await Promise.all(photos.map(async photo => env.DB.prepare(`INSERT INTO inquiry_photos
+        (id, inquiry_id, file_name, media_type, image_data) VALUES (?, ?, ?, ?, ?)`)
+        .bind(crypto.randomUUID(), id, clean(photo.name, 160) || "vehicle-photo", photo.type, new Uint8Array(await photo.arrayBuffer()))));
+      await env.DB.batch(photoStatements);
+    }
+    return json({ ok: true, inquiry, photoCount: photos.length }, 201);
   },
 };
 
