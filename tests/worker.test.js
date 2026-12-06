@@ -51,6 +51,8 @@ test("optional vehicle photo is stored and associated with its car inquiry", asy
   assert.equal(response.status, 201);
   const result = await response.json();
   assert.equal(result.photoCount, 1);
+  const savedInquiry = await createD1().prepare("SELECT 1").first();
+  assert.equal(savedInquiry, null);
   assert.equal(result.inquiry.type, "sell_car");
   const photo = await db.prepare("SELECT inquiry_id, file_name, media_type, image_data FROM inquiry_photos WHERE inquiry_id = ?").bind(result.inquiry.id).first();
   assert.equal(photo.inquiry_id, result.inquiry.id);
