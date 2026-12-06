@@ -57,6 +57,10 @@ test("customers can submit reviews and choose English or Spanish", () => {
   assert.match(client, /localStorage\.setItem\("ambers-language"/);
   assert.match(client, /¿Necesitas vender tu/);
   assert.match(client, /const spanishCopy = \{/);
+  assert.match(client, /const originalText = new WeakMap\(\)/);
+  assert.match(client, /const key = original\.trim\(\)/);
+  assert.match(client, /selected === "en" \|\| node\.parentElement\.closest/);
+  assert.match(client, /document\.querySelectorAll\(`\[\$\{attribute\}\]`\)/);
   for (const phrase of ["Cómo funciona", "Área de servicio", "Vende tu auto chatarra", "Ayuda de remolque", "Hablemos de tu", "Asistencia de remolque", "Los Ángeles", "Número de teléfono", "Solicitar una llamada", "Saltar al contenido"]) {
     assert.ok(client.includes(phrase), `Missing Spanish site translation: ${phrase}`);
   }
