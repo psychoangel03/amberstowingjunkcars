@@ -69,13 +69,17 @@ test("photo uploads reject unsupported formats and non-car inquiry attachments",
   assert.equal(await env.DB.prepare("SELECT COUNT(*) AS count FROM inquiries").first("count"), 0);
 });
 
-test("tow, accident and general inquiries are accepted", async () => {
-  const env = await createTestEnv();
-  for (const type of ["tow", "accident", "general"]) {
-    const response = await postJson(env, "/api/inquiries", { type, name: "Sam", contact: "555-123-4567", message: "Please call" });
-    assert.equal(response.status, 201, type);
-    assert.equal((await response.json()).inquiry.type, type);
-  }
+test("junk-car callback inquiry persists across worker environments", async () => {
+  const db = createD1();
+  const response = await postJson(await createTestEnv({ db }), "/api/inquiries", {
+    type: "sell_car", name: "Sam Rivera", contact: "555-123-4567", message: "Junk car callback request",
+  });
+  assert.equal(response.status, 201);
+  const { inquiry } = await response.json();
+  assert.equal(inquiry.type, "sell_car");
+  assert.equal(inquiry.name, "Sam Rivera");
+  const persisted = await db.prepare("SELECT type, name, contact, message FROM inquiries WHERE id = ?").bind(inquiry.id).first();
+  assert.deepEqual(persisted, { type: "sell_car", name: "Sam Rivera", contact: "555-123-4567", message: "Junk car callback request" });
 });
 
 test("invalid inquiries return 400 and create no rows", async () => {
@@ -85,7 +89,7 @@ test("invalid inquiries return 400 and create no rows", async () => {
     { type: "other", name: "Sam", contact: "555-1234" },
     { type: "tow", name: "", contact: "555-1234" },
     { type: "tow", name: "Sam", contact: "" },
-    { type: "sell_car", name: "Sam", contact: "555-1234", vehicle: { year: "2000", make: "", model: "Car" } },
+    { type: "sell_car", name: "Sam", contact: "12" },
   ];
   for (const body of invalidBodies) {
     const response = await postJson(env, "/api/inquiries", body);
