@@ -9,49 +9,53 @@ const client = await readFile(new URL("../src/client/main.js", import.meta.url),
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
 const links = [...html.matchAll(/<a\b[^>]*href="#([^"]+)"[^>]*>/g)].map(match => match[1]);
 
-test("homepage explains the four business services and presents primary actions", () => {
+test("homepage is focused on junk-car inquiries and related towing only", () => {
   assert.match(html, /Need to sell your\s*<em>junk car\?/);
-  assert.match(html, /We pay same day cash—as low as \$250/);
-  assert.match(html, /buys cars directly from their owners/);
-  assert.match(html, /provides towing and accident assistance/);
-  assert.match(html, /Ambers Towing sells cars too/);
-  assert.match(html, /Sell Us Your Car/);
-  assert.match(html, /Request Emergency Towing/);
+  assert.match(html, /junk-car inquiries and related towing assistance/);
+  assert.match(html, /Sell Your Junk Car/);
+  assert.match(html, /Towing Assistance/);
   assert.match(html, /Contact Us/);
-  assert.match(html, /Owner: add phone number/);
-  assert.match(html, /Owner: add email address/);
-  assert.match(html, /Owner: add business hours/);
-  assert.match(html, /Owner: add service area or address/);
-  assert.doesNotMatch(html, /24\/7|free pickup|instant offer/i);
+  assert.match(html, /Los Angeles/);
+  assert.match(html, /San Fernando/);
+  assert.match(html, /Santa Barbara/);
+  assert.match(html, /San Francisco/);
+  assert.match(html, /\/images\/IMG_6836\.jpeg/);
+  assert.doesNotMatch(html, /accident assistance|cars for sale|inventory|new or used/i);
+  assert.doesNotMatch(html, /24\/7|free pickup|instant offer|same day cash|\$250/i);
 });
 
-test("navigation and service actions point to existing destinations", () => {
-  assert.ok(links.length > 15);
+test("all in-page links resolve and navigation offers the core actions", () => {
+  assert.ok(links.length >= 10);
   for (const target of links) assert.ok(ids.has(target), `Missing destination #${target}`);
-  for (const target of ["sell", "tow", "contact"]) {
-    assert.match(html, new RegExp(`href="#${target}"`));
-  }
-  assert.match(html, /data-inquiry="tow"/);
-  assert.match(html, /data-inquiry="accident"/);
-  assert.match(html, /data-inquiry="general"/);
+  assert.match(html, /href="#contact"[^>]*>Sell Your Junk Car/);
+  assert.match(html, /href="#towing"[^>]*>Towing Help/);
+  assert.match(html, /href="#contact"[^>]*>Contact/);
 });
 
-test("car sale and contact forms collect appropriate details with accessible status", () => {
-  for (const field of ["name", "contact", "year", "make", "model", "mileage", "condition", "preferredContact", "preferredTime"]) {
-    assert.match(html, new RegExp(`name="${field}"`), `Missing ${field} form field`);
-  }
-  assert.match(html, /<form class="inquiry-form reveal" data-form-type="sell_car" id="car-form">/);
-  assert.match(html, /name="type"/);
-  assert.match(html, /name="photos" type="file" accept="image\/jpeg,image\/png,image\/webp" multiple/);
-  assert.match(html, /optional, up to 3 images · 2 MB each/);
-  assert.match(client, /new FormData\(form\)/);
-  assert.match(html, /aria-live="polite"/);
+test("contact form asks only for name and phone and submits a junk-car inquiry", () => {
+  const form = html.match(/<form class="inquiry-form contact-form reveal"[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form, "contact inquiry form exists");
+  assert.match(form, /name="name"/);
+  assert.match(form, /name="contact" type="tel"/);
+  assert.doesNotMatch(form, /name="(message|type|year|make|model|photos|preferredContact)"/);
+  assert.match(form, /aria-live="polite"/);
+  assert.match(client, /type: "sell_car"/);
   assert.match(client, /fetch\("\/api\/inquiries"/);
-  assert.match(client, /Thanks for reaching out/);
-  assert.match(client, /showError\(form/);
+  assert.match(client, /Ambers Towing will follow up using the phone number/);
 });
 
-test("responsive layout and motion preferences are present", () => {
+test("reviews area does not fabricate customer endorsements", () => {
+  assert.match(html, /Vehicles, not endorsements/);
+  assert.match(html, /We don’t publish names, ratings, or testimonials without verified customer feedback/);
+  assert.match(html, /\/images\/IMG_6837\.jpeg/);
+  assert.match(html, /\/images\/IMG_6838\.jpeg/);
+  assert.doesNotMatch(html, /★★★★★|\b[1-5]\.\d\s*stars\b/i);
+});
+
+test("black red white palette and responsive reduced-motion rules are present", () => {
+  assert.match(css, /--ink:#111/);
+  assert.match(css, /--amber:#df1f26/);
+  assert.match(css, /--paper:#fff/);
   assert.match(css, /@media\(max-width:760px\)/);
   assert.match(css, /@media\(max-width:420px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
