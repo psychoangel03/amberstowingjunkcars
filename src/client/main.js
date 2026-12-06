@@ -1,20 +1,24 @@
 const nav = document.querySelector("#site-nav");
 const menuToggle = document.querySelector(".menu-toggle");
 const statusNodes = document.querySelectorAll(".form-status");
+let activeLanguage = localStorage.getItem("ambers-language") === "es" ? "es" : "en";
+const menuLabel = (open, language = activeLanguage) => language === "es"
+  ? (open ? 'Cerrar <span aria-hidden="true">×</span>' : 'Menú <span aria-hidden="true">☰</span>')
+  : (open ? 'Close <span aria-hidden="true">×</span>' : 'Menu <span aria-hidden="true">☰</span>');
 
 if (menuToggle && nav) {
   menuToggle.addEventListener("click", () => {
     const open = menuToggle.getAttribute("aria-expanded") !== "true";
     menuToggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
-    menuToggle.innerHTML = open ? 'Close <span aria-hidden="true">×</span>' : 'Menu <span aria-hidden="true">☰</span>';
+    menuToggle.innerHTML = menuLabel(open);
   });
 
   nav.addEventListener("click", event => {
     if (!event.target.closest("a")) return;
     nav.classList.remove("is-open");
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.innerHTML = 'Menu <span aria-hidden="true">☰</span>';
+    menuToggle.innerHTML = menuLabel(false);
   });
 }
 
@@ -52,7 +56,9 @@ for (const form of document.querySelectorAll(".inquiry-form")) {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We couldn’t send that just now. Please try again.");
       form.reset();
-      status.textContent = "Thanks for reaching out. Ambers Towing will follow up using the phone number you shared.";
+      status.textContent = activeLanguage === "es"
+        ? "Gracias por comunicarte. Ambers Towing te contactará al número de teléfono que compartiste."
+        : "Thanks for reaching out. Ambers Towing will follow up using the phone number you shared.";
       status.dataset.state = "success";
     } catch (error) {
       showError(form, error instanceof Error ? error.message : "We couldn’t send that just now. Please try again.");
@@ -210,7 +216,9 @@ const originalText = new WeakMap();
 const originalAttributes = new WeakMap();
 const applyLanguage = language => {
   const selected = language === "es" ? "es" : "en";
+  activeLanguage = selected;
   document.documentElement.lang = selected;
+  if (menuToggle) menuToggle.innerHTML = menuLabel(menuToggle.getAttribute("aria-expanded") === "true", selected);
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
@@ -287,7 +295,7 @@ const renderReviews = reviews => {
     reviewList.innerHTML = `<p class="review-empty">${document.documentElement.lang === "es" ? "Todavía no hay opiniones. Sé la primera persona en compartir la tuya." : "No reviews yet. Be the first to share your experience."}</p>`;
     return;
   }
-  reviewList.innerHTML = reviews.map(review => `<article class="review-card"><p class="review-stars" aria-label="${review.rating} out of 5 stars">${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}</p><h3>${escapeHtml(review.name)}</h3><p>${escapeHtml(review.text)}</p></article>`).join("");
+  reviewList.innerHTML = reviews.map(review => `<article class="review-card"><p class="review-stars" aria-label="${review.rating} ${document.documentElement.lang === "es" ? "de 5 estrellas" : "out of 5 stars"}">${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}</p><h3>${escapeHtml(review.name)}</h3><p>${escapeHtml(review.text)}</p></article>`).join("");
 };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 const loadReviews = async () => {
@@ -317,7 +325,9 @@ if (reviewForm) {
       status.dataset.state = "success";
       await loadReviews();
     } catch (error) {
-      status.textContent = error instanceof Error ? error.message : "Could not submit your review.";
+      status.textContent = error instanceof Error
+        ? (activeLanguage === "es" ? "No se pudo enviar tu opinión. Inténtalo de nuevo." : error.message)
+        : (activeLanguage === "es" ? "No se pudo enviar tu opinión." : "Could not submit your review.");
       status.dataset.state = "error";
     } finally {
       button.disabled = false;
