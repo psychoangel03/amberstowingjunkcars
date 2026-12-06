@@ -52,8 +52,8 @@ test("customers can submit reviews and choose English or Spanish", () => {
   assert.match(html, /data-language="en"/);
   assert.match(html, /data-language="es"/);
   assert.match(html, /Se Habla Espanol/);
-  assert.match(client, /POST.*\/api\/reviews/s);
-  assert.match(client, /GET.*\/api\/reviews/s);
+  assert.match(client, /fetch\("\/api\/reviews"\)/);
+  assert.match(client, /fetch\("\/api\/reviews", \{ method: "POST"/);
   assert.match(client, /localStorage\.setItem\("ambers-language"/);
   assert.match(client, /¿Necesitas vender tu/);
 });
