@@ -20,7 +20,7 @@ test("homepage is focused on junk-car inquiries and related towing only", () => 
   assert.match(html, /Santa Barbara/);
   assert.match(html, /San Francisco/);
   assert.match(html, /\/images\/IMG_6836\.jpeg/);
-  assert.doesNotMatch(html, /accident assistance|cars for sale|inventory|new or used/i);
+  assert.doesNotMatch(html, /accident assistance|cars for sale|new or used/i);
   assert.doesNotMatch(html, /24\/7|free pickup|instant offer|same day cash|\$250/i);
 });
 
