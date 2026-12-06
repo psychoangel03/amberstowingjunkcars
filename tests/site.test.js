@@ -54,8 +54,10 @@ test("customers can submit reviews and choose English or Spanish", () => {
   assert.match(html, /Se Habla Espanol/);
   assert.match(html, /name="photos" accept="image\/\*" multiple/);
   assert.match(html, /name="photos" accept="image\/\*" capture="environment"/);
+  assert.match(html, /Choose from files or gallery/);
+  assert.match(html, /Take a photo/);
   assert.match(html, /97C3F823-24EA-4A9D-B4BA-84263463D9E5\.png/);
-  assert.equal((html.match(/href="tel:\+18184928685"/g) || []).length, 2);
+  assert.equal((html.match(/href="tel:\+18184928685"/g) || []).length, 3);
   assert.match(client, /Se Habla Espanol/);
   assert.match(client, /Se Habla Espanol/);
   assert.match(client, /hero:.*Se Habla Espanol/s);
