@@ -87,7 +87,10 @@ for (const link of document.querySelectorAll("[data-inquiry]")) {
     if (!form) return;
     const typeField = form.querySelector('[name="type"]');
     if (typeField) typeField.value = type;
-    if (type !== "sell_car") form.dataset.formType = type;
+    if (type !== "sell_car") {
+      form.dataset.formType = type;
+      if (typeField) typeField.value = type;
+    }
   });
 }
 
