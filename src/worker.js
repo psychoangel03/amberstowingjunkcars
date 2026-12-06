@@ -5,7 +5,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 
 const readJson = request => request.json().catch(() => null);
 const clean = (value, max = 1000) => typeof value === "string" ? value.trim().slice(0, max) : "";
-const inquiryTypes = new Set(["sell_car", "tow", "accident", "general"]);
+const inquiryTypes = new Set(["sell_car"]);
 
 const routes = {
   "GET /api/health": async (request, env) => {
@@ -52,7 +52,7 @@ const routes = {
     const name = clean(body.name, 120);
     const contact = clean(body.contact, 200);
     const message = clean(body.message, 2000);
-    if (!inquiryTypes.has(type)) return json({ error: "Choose a valid reason for contacting us." }, 400);
+    if (!inquiryTypes.has(type)) return json({ error: "Please submit a junk-car inquiry." }, 400);
     if (!name) return json({ error: "Please enter your name." }, 400);
     if (!contact || contact.length < 5 || !/[a-zA-Z0-9]/.test(contact)) return json({ error: "Please enter a phone number or email address." }, 400);
     if (body.message !== undefined && typeof body.message !== "string") return json({ error: "Message must be text." }, 400);
