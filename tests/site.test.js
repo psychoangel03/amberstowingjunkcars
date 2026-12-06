@@ -39,7 +39,7 @@ test("car sale and contact forms collect appropriate details with accessible sta
   for (const field of ["name", "contact", "year", "make", "model", "mileage", "condition", "preferredContact", "preferredTime"]) {
     assert.match(html, new RegExp(`name="${field}"`), `Missing ${field} form field`);
   }
-  assert.match(html, /id="car-form"[^>]*data-form-type="sell_car"/);
+  assert.match(html, /<form class="inquiry-form reveal" data-form-type="sell_car" id="car-form">/);
   assert.match(html, /name="type"/);
   assert.match(html, /aria-live="polite"/);
   assert.match(client, /fetch\("\/api\/inquiries"/);
