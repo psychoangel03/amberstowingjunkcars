@@ -52,11 +52,16 @@ test("customers can submit reviews and choose English or Spanish", () => {
   assert.match(html, /data-language="en"/);
   assert.match(html, /data-language="es"/);
   assert.match(html, /Se Habla Espanol/);
+  assert.match(html, /name="photos" accept="image\/\*" multiple/);
+  assert.match(html, /name="photos" accept="image\/\*" capture="environment"/);
+  assert.match(html, /97C3F823-24EA-4A9D-B4BA-84263463D9E5\.png/);
+  assert.equal((html.match(/href="tel:\+18184928685"/g) || []).length, 2);
   assert.match(client, /Se Habla Espanol/);
   assert.match(client, /Se Habla Espanol/);
   assert.match(client, /hero:.*Se Habla Espanol/s);
   assert.match(client, /fetch\("\/api\/reviews"\)/);
-  assert.match(client, /fetch\("\/api\/reviews", \{ method: "POST"/);
+  assert.match(client, /review\.photos\?\.length/);
+  assert.match(client, /fetch\("\/api\/reviews", \{ method: "POST", body:/);
   assert.match(client, /localStorage\.setItem\("ambers-language"/);
   assert.match(client, /¿Necesitas vender tu/);
   assert.match(client, /const spanishCopy = \{/);
@@ -76,6 +81,8 @@ test("black red white palette and responsive reduced-motion rules are present", 
   assert.match(css, /--ink:#111/);
   assert.match(css, /--amber:#df1f26/);
   assert.match(css, /--paper:#fff/);
+  assert.match(css, /\.brand-logo\{display:block/);
+  assert.match(css, /\.review-card-photos img/);
   assert.match(css, /@media\(max-width:760px\)/);
   assert.match(css, /@media\(max-width:420px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
