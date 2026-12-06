@@ -16,10 +16,9 @@ const routes = {
     let body;
     let photos = [];
     if (request.headers.get("content-type")?.toLowerCase().startsWith("multipart/form-data")) {
-      let form;
-      try {
-        const declaredLength = Number(request.headers.get("content-length") || 0);
+      const declaredLength = Number(request.headers.get("content-length") || 0);
       if (declaredLength > 5.5 * 1024 * 1024) return json({ error: "Inquiry and photo uploads must total 5 MB or less." }, 413);
+      let form;
       try {
         form = await request.formData();
       } catch {
