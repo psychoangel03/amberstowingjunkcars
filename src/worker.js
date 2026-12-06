@@ -72,10 +72,7 @@ const routes = {
     }
     if (photos.length && type !== "sell_car") return json({ error: "Photos can only be attached to a car-sale inquiry." }, 400);
     const id = crypto.randomUUID();
-    const inquiry = await env.DB.prepare(`INSERT INTO inquiries
-      (id, type, name, contact, message, vehicle_year, vehicle_make, vehicle_model, vehicle_mileage, vehicle_condition, preferred_contact, preferred_time)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, type, name, contact, created_at`)
-      .bind(id, type, name, contact, message, ...values, preferredContact, preferredTime).first();
+    let inquiry;
     if (photos.length) {
       const statements = [env.DB.prepare(`INSERT INTO inquiries
         (id, type, name, contact, message, vehicle_year, vehicle_make, vehicle_model, vehicle_mileage, vehicle_condition, preferred_contact, preferred_time)
@@ -87,6 +84,12 @@ const routes = {
           .bind(crypto.randomUUID(), id, clean(photo.name, 160) || "vehicle-photo", photo.type, new Uint8Array(await photo.arrayBuffer())));
       }
       await env.DB.batch(statements);
+      inquiry = { id, type, name, contact };
+    } else {
+      inquiry = await env.DB.prepare(`INSERT INTO inquiries
+        (id, type, name, contact, message, vehicle_year, vehicle_make, vehicle_model, vehicle_mileage, vehicle_condition, preferred_contact, preferred_time)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, type, name, contact, created_at`)
+        .bind(id, type, name, contact, message, ...values, preferredContact, preferredTime).first();
     }
     return json({ ok: true, inquiry, photoCount: photos.length }, 201);
   },
