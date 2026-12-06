@@ -44,16 +44,18 @@ test("contact form asks only for name and phone and submits a junk-car inquiry",
   assert.match(client, /Ambers Towing will follow up using the phone number/);
 });
 
-test("reviews area does not fabricate customer endorsements", () => {
-  assert.match(html, /Sample content · replace before publishing/);
-  assert.match(html, /fictional placeholders for layout preview only/);
-  assert.match(html, /Sample review · Jordan M\./);
-  assert.match(html, /Sample review · Casey R\./);
-  assert.match(html, /★★★★★/);
-  assert.match(html, /★★★★☆/);
-  assert.match(html, /SAMPLE — NOT A REAL REVIEW/);
-  assert.match(html, /\/images\/IMG_6837\.jpeg/);
-  assert.match(html, /\/images\/IMG_6838\.jpeg/);
+test("customers can submit reviews and choose English or Spanish", () => {
+  assert.match(html, /id="review-list"/);
+  assert.match(html, /id="review-form"/);
+  assert.match(html, /name="rating"/);
+  assert.match(html, /name="text"/);
+  assert.match(html, /data-language="en"/);
+  assert.match(html, /data-language="es"/);
+  assert.match(html, /Se Habla Espanol/);
+  assert.match(client, /POST.*\/api\/reviews/s);
+  assert.match(client, /GET.*\/api\/reviews/s);
+  assert.match(client, /localStorage\.setItem\("ambers-language"/);
+  assert.match(client, /¿Necesitas vender tu/);
 });
 
 test("black red white palette and responsive reduced-motion rules are present", () => {
