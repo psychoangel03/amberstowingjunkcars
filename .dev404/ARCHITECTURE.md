@@ -21,8 +21,11 @@ GET /api/health; POST /api/inquiries validates {type,name,contact,message,vehicl
 ## Milestones
 
 - [x] m1: Inquiry backend — Visitors' inquiry forms can securely submit validated leads that persist.
-- [ ] m2: Brand and conversion website — Visitors can understand services and reach the correct inquiry form from a polished responsive page. (after m1)
+- [x] m2: Brand and conversion website — Visitors can understand services and reach the correct inquiry form from a polished responsive page. (after m1)
 
 ## Decisions
 
 - 2026-12-06 · m1: Store only contact details and user-supplied inquiry/vehicle basics in D1; keep photo sharing for follow-up rather than inventing upload handling.
+- 2026-12-06 · m2: Use warm cream, charcoal and amber with condensed sign-painter display type, hand-drawn marks, documentary imagery and a paper texture for a distinct local garage feel.
+- 2026-12-06 · m2: Keep contact data as explicit owner-replacement placeholders rather than fabricate phone, email, hours or area.
+- 2026-12-06 · m2: Provide separate car-sale details and a shared inquiry form with service type preset by relevant calls to action.
