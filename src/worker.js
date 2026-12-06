@@ -8,6 +8,12 @@ const clean = (value, max = 1000) => typeof value === "string" ? value.trim().sl
 const inquiryTypes = new Set(["sell_car"]);
 const cleanReviewName = value => clean(value, 80);
 const cleanReviewText = value => clean(value, 1200);
+const bytesToBase64 = value => {
+  const bytes = value instanceof Uint8Array ? value : new Uint8Array(value || []);
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += 0x8000) binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+  return btoa(binary);
+};
 
 const routes = {
   "GET /api/health": async (request, env) => {
@@ -16,10 +22,26 @@ const routes = {
   },
   "GET /api/reviews": async (request, env) => {
     const result = await env.DB.prepare("SELECT id, name, rating, review_text AS text, created_at FROM reviews ORDER BY created_at DESC, rowid DESC LIMIT 100").all();
-    return json({ reviews: result.results });
+    const reviews = await Promise.all(result.results.map(async review => {
+      const photos = await env.DB.prepare("SELECT id, media_type, image_data FROM review_photos WHERE review_id = ? ORDER BY rowid").bind(review.id).all();
+      return { ...review, photos: photos.results.map(photo => ({ id: photo.id, dataUrl: `data:${photo.media_type};base64,${bytesToBase64(photo.image_data)}` })) };
+    }));
+    return json({ reviews });
   },
   "POST /api/reviews": async (request, env) => {
-    const body = await readJson(request);
+    let body;
+    let photos = [];
+    if (request.headers.get("content-type")?.toLowerCase().startsWith("multipart/form-data")) {
+      const declaredLength = Number(request.headers.get("content-length") || 0);
+      if (declaredLength > 5.5 * 1024 * 1024) return json({ error: "Review and photo uploads must total 5 MB or less." }, 413);
+      let form;
+      try { form = await request.formData(); } catch { return json({ error: "Send a valid review form." }, 400); }
+      body = { name: form.get("name"), rating: form.get("rating"), text: form.get("text") };
+      if (Object.values(body).some(value => typeof value !== "string")) return json({ error: "Review fields must be text." }, 400);
+      photos = form.getAll("photos").filter(value => typeof value !== "string" && value.size > 0);
+    } else {
+      body = await readJson(request);
+    }
     if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Send a valid review." }, 400);
     const name = cleanReviewName(body.name);
     const text = cleanReviewText(body.text);
@@ -27,9 +49,21 @@ const routes = {
     if (!name) return json({ error: "Please enter your name." }, 400);
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) return json({ error: "Choose a rating from 1 to 5 stars." }, 400);
     if (text.length < 8) return json({ error: "Please write at least 8 characters." }, 400);
-    const review = await env.DB.prepare("INSERT INTO reviews (id, name, rating, review_text) VALUES (?, ?, ?, ?) RETURNING id, name, rating, review_text AS text, created_at")
-      .bind(crypto.randomUUID(), name, rating, text).first();
-    return json({ review }, 201);
+    if (photos.length > 3) return json({ error: "Please attach no more than 3 photos." }, 400);
+    const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+    let totalBytes = 0;
+    for (const photo of photos) {
+      if (!allowedTypes.has(photo.type)) return json({ error: "Photos must be JPEG, PNG, or WebP images." }, 400);
+      if (photo.size > 2 * 1024 * 1024) return json({ error: "Each photo must be 2 MB or smaller." }, 400);
+      totalBytes += photo.size;
+    }
+    if (totalBytes > 5 * 1024 * 1024) return json({ error: "Photos must total 5 MB or less." }, 400);
+    const id = crypto.randomUUID();
+    const statements = [env.DB.prepare("INSERT INTO reviews (id, name, rating, review_text) VALUES (?, ?, ?, ?)").bind(id, name, rating, text)];
+    for (const photo of photos) statements.push(env.DB.prepare("INSERT INTO review_photos (id, review_id, file_name, media_type, image_data) VALUES (?, ?, ?, ?, ?)").bind(crypto.randomUUID(), id, clean(photo.name, 160) || "review-photo", photo.type, new Uint8Array(await photo.arrayBuffer())));
+    await env.DB.batch(statements);
+    const review = await env.DB.prepare("SELECT id, name, rating, review_text AS text, created_at FROM reviews WHERE id = ?").bind(id).first();
+    return json({ review, photoCount: photos.length }, 201);
   },
   "POST /api/inquiries": async (request, env) => {
     let body;
