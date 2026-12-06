@@ -99,6 +99,36 @@ const translations = {
   }
 };
 
+const spanishCopy = {
+  "Skip to content": "Saltar al contenido", "Junk car inquiries · Straight answers": "Consultas sobre autos chatarra · Respuestas claras",
+  "Call:": "Llama:", "Owner: add phone number": "Propietario: agregue el teléfono", "Menu": "Menú", "Close": "Cerrar",
+  "How it works": "Cómo funciona", "Service area": "Área de servicio", "Sell Your Junk Car": "Vende tu auto chatarra", "Towing Help": "Ayuda de remolque", "Contact": "Contacto",
+  "Junk car pickup inquiries": "Consultas para recoger autos chatarra", "Need to sell your": "¿Necesitas vender tu", "Sell Your Junk Car": "Vende tu auto chatarra",
+  "Towing Assistance": "Asistencia de remolque", "Contact Us": "Contáctanos", "Here when you need a hand.": "Estamos aquí cuando necesitas ayuda.",
+  "LOCAL": "LOCAL", "HELP": "AYUDA", "Share your name and number.": "Comparte tu nombre y teléfono.", "We’ll contact you about your inquiry.": "Te contactaremos sobre tu consulta.",
+  "JUNK CAR INQUIRIES": "CONSULTAS SOBRE AUTOS CHATARRA", "ONE STEP AT A TIME.": "PASO A PASO.", "JUNK CAR": "AUTO CHATARRA", "ASK US ABOUT": "PREGÚNTANOS SOBRE", "NEXT STEPS": "LOS SIGUIENTES PASOS",
+  "Clear, simple, focused": "Claro, sencillo y enfocado", "Let’s talk about your": "Hablemos de tu", "We focus on inquiries from people looking to sell a junk car—not shopping for a vehicle.": "Nos enfocamos en consultas de personas que quieren vender un auto chatarra, no en buscar vehículos para comprar.",
+  "01 / TELL US ABOUT IT": "01 / CUÉNTANOS", "Start with a quick inquiry.": "Comienza con una consulta breve.",
+  "Leave your name and phone number. Ambers Towing will follow up to learn about your junk car and discuss possible next steps. Any price or pickup details can be discussed directly.": "Déjanos tu nombre y teléfono. Ambers Towing se comunicará contigo para conocer tu auto chatarra y conversar sobre los siguientes pasos. Los precios y detalles de recogida se pueden hablar directamente.",
+  "Request a callback": "Solicita una llamada", "02 / RELATED TOWING HELP": "02 / ASISTENCIA DE REMOLQUE", "Towing assistance.": "Asistencia de remolque.",
+  "Towing assistance is available for junk-car inquiries. Contact us with your name and number so we can discuss your situation and confirm what assistance may be available.": "Ofrecemos asistencia de remolque para consultas sobre autos chatarra. Déjanos tu nombre y teléfono para conversar sobre tu situación y confirmar qué ayuda podría estar disponible.",
+  "Call about your junk car": "Llama por tu auto chatarra", "Ask about towing": "Consulta sobre remolque", "03 / LOCAL SERVICE": "03 / SERVICIO LOCAL", "Service across California.": "Servicio en California.",
+  "We take junk-car inquiries from Los Angeles, San Fernando, Santa Barbara, and San Francisco. Contact us to discuss service for your location.": "Recibimos consultas sobre autos chatarra de Los Ángeles, San Fernando, Santa Bárbara y San Francisco. Contáctanos para conversar sobre el servicio en tu zona.", "Check your location": "Consulta sobre tu ubicación",
+  "Our service area": "Nuestra área de servicio", "California routes,": "Rutas de California,", "local conversations.": "atención local.",
+  "Junk-car inquiries welcome from Los Angeles to Santa Barbara, San Fernando, and San Francisco. Share where the vehicle is and we’ll follow up about next steps.": "Recibimos consultas sobre autos chatarra de Los Ángeles a Santa Bárbara, San Fernando y San Francisco. Dinos dónde está el vehículo y te contactaremos para hablar de los siguientes pasos.",
+  "Ask about your location": "Consulta sobre tu ubicación", "Loading reviews…": "Cargando opiniones…", "Your name": "Tu nombre", "Your rating": "Tu calificación", "Your review": "Tu opinión",
+  "Choose stars": "Elige una calificación", "5 — Excellent": "5 — Excelente", "4 — Good": "4 — Buena", "3 — Okay": "3 — Regular", "2 — Poor": "2 — Mala", "1 — Very poor": "1 — Muy mala",
+  "A real person is the next step": "El siguiente paso es hablar con una persona", "Tell us where to": "Dinos cómo", "reach you.": "contactarte.",
+  "Send your name and phone number for a junk-car inquiry. Ambers Towing will follow up to learn about the vehicle and discuss next steps. Submitting this form does not confirm a price or pickup.": "Envíanos tu nombre y teléfono para una consulta sobre un auto chatarra. Ambers Towing se comunicará contigo para conocer el vehículo y conversar sobre los siguientes pasos. Enviar este formulario no confirma un precio ni la recogida.",
+  "CALL": "LLAMAR", "SERVICE AREA": "ÁREA DE SERVICIO", "Los Angeles · San Fernando · Santa Barbara · San Francisco": "Los Ángeles · San Fernando · Santa Bárbara · San Francisco",
+  "Replace the phone placeholder with Ambers Towing’s confirmed business number before publishing.": "Antes de publicar, reemplaza el teléfono provisional con el número comercial confirmado de Ambers Towing.", "JUNK CAR INQUIRY": "CONSULTA SOBRE AUTO CHATARRA", "01 / 01": "01 / 01",
+  "Phone number": "Número de teléfono", "Name": "Nombre", "Request a callback": "Solicitar una llamada", "Your contact details will be used to follow up on your junk-car inquiry.": "Usaremos tus datos de contacto para dar seguimiento a tu consulta sobre el auto chatarra.",
+  "Ready to ask about a junk car?": "¿Listo para consultar sobre un auto chatarra?", "Let’s start with a call back.": "Empecemos con una llamada.", "© ": "© ", "Customer reviews": "Opiniones de clientes",
+  "5 out of 5 stars": "5 de 5 estrellas", "No reviews yet. Be the first to share your experience.": "Aún no hay opiniones. Sé la primera persona en compartir tu experiencia.", "Reviews could not load. Please try again later.": "No se pudieron cargar las opiniones. Inténtalo más tarde.",
+  "Thanks for reaching out. Ambers Towing will follow up using the phone number you shared.": "Gracias por comunicarte. Ambers Towing te contactará al número de teléfono que compartiste.", "Sending… ": "Enviando… ", "We couldn’t send that just now. Please try again.": "No pudimos enviarlo ahora. Inténtalo de nuevo.",
+  "Thanks! Your review has been published.": "¡Gracias! Tu opinión se publicó.", "Could not submit your review.": "No se pudo enviar tu opinión."
+};
+
 const applyLanguage = language => {
   const selected = language === "es" ? "es" : "en";
   document.documentElement.lang = selected;
