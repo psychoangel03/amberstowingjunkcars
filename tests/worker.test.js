@@ -13,6 +13,34 @@ function photoForm({ type = "sell_car", fileName = "car.png", contentType = "ima
   return form;
 }
 
+test("customer reviews can be created and read across worker environments", async () => {
+  const db = createD1();
+  const created = await postJson(await createTestEnv({ db }), "/api/reviews", { name: "Ana Rivera", rating: 5, text: "Clear communication and helpful follow-up." });
+  assert.equal(created.status, 201);
+  const { review } = await created.json();
+  assert.equal(review.name, "Ana Rivera");
+  assert.equal(review.rating, 5);
+  assert.ok(review.id);
+  const list = await send(await createTestEnv({ db }), "/api/reviews");
+  assert.equal(list.status, 200);
+  assert.deepEqual((await list.json()).reviews[0], review);
+});
+
+test("invalid reviews return 400 and are not persisted", async () => {
+  const env = await createTestEnv();
+  for (const body of [
+    { name: "", rating: 5, text: "Helpful service" },
+    { name: "Casey", rating: 6, text: "Helpful service" },
+    { name: "Casey", rating: 2.5, text: "Helpful service" },
+    { name: "Casey", rating: 4, text: "short" },
+  ]) {
+    const response = await postJson(env, "/api/reviews", body);
+    assert.equal(response.status, 400);
+    assert.ok((await response.json()).error);
+  }
+  assert.equal(await env.DB.prepare("SELECT COUNT(*) AS count FROM reviews").first("count"), 0);
+});
+
 test("health endpoint responds", async () => {
   const response = await send(await createTestEnv(), "/api/health");
   assert.equal(response.status, 200);
