@@ -6,6 +6,13 @@ import { createD1, createTestEnv } from "./support/d1.js";
 const send = (env, path, init) => worker.fetch(new Request(new URL(path, "http://app.test"), init), env);
 const postJson = (env, path, body) => send(env, path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
+function photoForm({ type = "sell_car", fileName = "car.png", contentType = "image/png", bytes = [137, 80, 78, 71] } = {}) {
+  const form = new FormData();
+  for (const [key, value] of Object.entries({ type, name: "Taylor", contact: "taylor@example.com", year: "2016", make: "Toyota", model: "Corolla", mileage: "84000", condition: "Small dent", preferredContact: "Email", preferredTime: "Mornings" })) form.set(key, value);
+  form.set("photos", new File([new Uint8Array(bytes)], fileName, { type: contentType }));
+  return form;
+}
+
 test("health endpoint responds", async () => {
   const response = await send(await createTestEnv(), "/api/health");
   assert.equal(response.status, 200);
@@ -36,6 +43,30 @@ test("car-sale inquiry persists across worker environments", async () => {
   assert.equal(persisted.preferred_time, "Afternoons");
   const freshEnvHealth = await send(await createTestEnv({ db }), "/api/health");
   assert.equal(freshEnvHealth.status, 200);
+});
+
+test("optional vehicle photo is stored and associated with its car inquiry", async () => {
+  const db = createD1();
+  const response = await send(await createTestEnv({ db }), "/api/inquiries", { method: "POST", body: photoForm() });
+  assert.equal(response.status, 201);
+  const result = await response.json();
+  assert.equal(result.photoCount, 1);
+  assert.equal(result.inquiry.type, "sell_car");
+  const photo = await db.prepare("SELECT inquiry_id, file_name, media_type, image_data FROM inquiry_photos WHERE inquiry_id = ?").bind(result.inquiry.id).first();
+  assert.equal(photo.inquiry_id, result.inquiry.id);
+  assert.equal(photo.file_name, "car.png");
+  assert.equal(photo.media_type, "image/png");
+  assert.deepEqual(photo.image_data, [137, 80, 78, 71]);
+  assert.equal(await db.prepare("SELECT COUNT(*) AS count FROM inquiry_photos").first("count"), 1);
+});
+
+test("photo uploads reject unsupported formats and non-car inquiry attachments", async () => {
+  const env = await createTestEnv();
+  const unsupported = await send(env, "/api/inquiries", { method: "POST", body: photoForm({ contentType: "image/gif", fileName: "car.gif" }) });
+  assert.equal(unsupported.status, 400);
+  const wrongType = await send(env, "/api/inquiries", { method: "POST", body: photoForm({ type: "tow" }) });
+  assert.equal(wrongType.status, 400);
+  assert.equal(await env.DB.prepare("SELECT COUNT(*) AS count FROM inquiries").first("count"), 0);
 });
 
 test("tow, accident and general inquiries are accepted", async () => {
