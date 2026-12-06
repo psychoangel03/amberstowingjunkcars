@@ -113,6 +113,8 @@ const spanishCopy = {
   "818-492-8685": "818-492-8685",
   "Add photos (optional)": "Añadir fotos (opcional)",
   "Choose photos from your files or gallery, or use your camera on a mobile device. Up to 3 images, 2 MB each.": "Elige fotos de tus archivos o galería, o usa la cámara en un dispositivo móvil. Hasta 3 imágenes, 2 MB cada una.",
+  "Choose from files or gallery": "Elegir de archivos o galería",
+  "Take a photo": "Tomar una foto",
   "Menu": "Menú",
   "Close": "Cerrar",
   "LOCAL": "LOCAL",
@@ -262,8 +264,8 @@ const applyLanguage = language => {
   document.querySelectorAll("[data-language]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.language === selected)));
   const photoHelp = document.querySelector("#review-photo-help");
   if (photoHelp) photoHelp.textContent = selected === "es"
-    ? "Elige fotos de tus archivos o galería, o usa la cámara en un dispositivo móvil. Hasta 3 imágenes, 2 MB cada una."
-    : "Choose photos from your files or gallery, or use your camera on a mobile device.";
+    ? "Hasta 3 imágenes, 2 MB cada una. En móvil, elige archivos/galería o abre la cámara."
+    : "Up to 3 images, 2 MB each. On mobile, choose files/gallery or open the camera.";
   const form = document.querySelector("#review-form");
   if (form) {
     form.elements.rating.options[0].textContent = translations[selected].chooseStars;
