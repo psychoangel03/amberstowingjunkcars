@@ -70,13 +70,14 @@
     </section>
 
     <section id="sell-form" class="sell-form-section section-wrap section-pad">
-      <div class="form-intro reveal"><p class="eyebrow">Selling your car to Ambers</p><h2>Tell us a little <em>about it.</em></h2><p>Share the basics and the best way to reach you. We’ll follow up to discuss the vehicle and next steps. No instant-offer or pickup promises—just a real conversation.</p><div class="form-reminder"><span aria-hidden="true">✳</span> Photos can be shared when we follow up.</div></div>
+      <div class="form-intro reveal"><p class="eyebrow">Selling your car to Ambers</p><h2>Tell us a little <em>about it.</em></h2><p>Share the basics and the best way to reach you. We’ll follow up to discuss the vehicle and next steps. No instant-offer or pickup promises—just a real conversation.</p><div class="form-reminder"><span aria-hidden="true">✳</span> Add optional photos now, or share them when we follow up.</div></div>
       <form class="inquiry-form reveal" data-form-type="sell_car" id="car-form">
         <div class="form-top"><span>CAR SELLER’S NOTE</span><span>01 / 03</span></div>
         <div class="field-row"><label>Your name<input name="name" autocomplete="name" required maxlength="120" placeholder="Name"></label><label>Phone or email<input name="contact" autocomplete="email" required maxlength="200" placeholder="How can we reach you?"></label></div>
         <fieldset><legend>About the vehicle</legend><div class="field-row field-row-three"><label>Year<input name="year" required maxlength="20" placeholder="2014"></label><label>Make<input name="make" required maxlength="60" placeholder="Honda"></label><label>Model<input name="model" required maxlength="60" placeholder="Civic"></label></div></fieldset>
         <label>Mileage <span class="optional">(if known)</span><input name="mileage" maxlength="30" placeholder="Approximate miles"></label>
         <label>Condition or damage<textarea name="condition" rows="3" maxlength="1200" placeholder="What should we know about the car?"></textarea></label>
+        <label class="photo-upload">Vehicle photos <span class="optional">(optional, up to 3 images · 2 MB each)</span><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="upload-help">JPEG, PNG or WebP. Photos are attached securely to your inquiry.</span></label>
         <div class="field-row"><label>Best way to reach you<select name="preferredContact"><option value="">Choose one</option><option>Call</option><option>Text</option><option>Email</option></select></label><label>Best time <span class="optional">(optional)</span><input name="preferredTime" maxlength="120" placeholder="For example, weekday afternoons"></label></div>
         <button class="button button-amber form-submit" type="submit">Send car details <span aria-hidden="true">↗</span></button>
         <p class="form-status" aria-live="polite"></p><p class="privacy-note">Your details are used to respond to this inquiry. Please don’t include sensitive personal information.</p>
