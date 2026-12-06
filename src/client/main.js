@@ -92,7 +92,7 @@ const translations = {
     hero: 'Ambers Towing helps owners with junk-car inquiries and related towing assistance. Tell us about your car and we’ll follow up to discuss next steps. <strong>Se Habla Espanol</strong>',
     reviewEyebrow: "Customer reviews", reviewTitle: 'Your experience, <em>in your words.</em>',
     reviewIntro: "Have you worked with Ambers Towing on a junk-car inquiry? Share an honest review to help neighbors know what to expect.",
-    reviewFormTitle: "Write a review", nameLabel: "Your name", ratingLabel: "Your rating", reviewLabel: "Your review", reviewSubmit: "Submit review",
+    reviewFormTitle: "Write a review", nameLabel: "Your name", ratingLabel: "Your rating", reviewLabel: "Your review", reviewPhotoLabel: "Add photos (optional)", reviewSubmit: "Submit review",
     chooseStars: "Choose stars", shareExperience: "Share your experience"
   },
   es: {
@@ -100,7 +100,7 @@ const translations = {
     hero: 'Ambers Towing ayuda a propietarios con consultas sobre autos chatarra y asistencia de remolque relacionada. Cuéntanos sobre tu auto y te contactaremos para hablar de los siguientes pasos. <strong>Se Habla Espanol</strong>',
     reviewEyebrow: "Opiniones de clientes", reviewTitle: 'Tu experiencia, <em>con tus palabras.</em>',
     reviewIntro: "¿Contactaste a Ambers Towing por un auto chatarra? Comparte una opinión honesta para ayudar a nuestra comunidad.",
-    reviewFormTitle: "Escribe una opinión", nameLabel: "Tu nombre", ratingLabel: "Tu calificación", reviewLabel: "Tu opinión", reviewSubmit: "Enviar opinión",
+    reviewFormTitle: "Escribe una opinión", nameLabel: "Tu nombre", ratingLabel: "Tu calificación", reviewLabel: "Tu opinión", reviewPhotoLabel: "Añadir fotos (opcional)", reviewSubmit: "Enviar opinión",
     chooseStars: "Elige estrellas", shareExperience: "Comparte tu experiencia"
   }
 };
@@ -109,7 +109,10 @@ const spanishCopy = {
   "Skip to content": "Saltar al contenido",
   "Junk car inquiries · Straight answers": "Consultas sobre autos chatarra · Respuestas claras",
   "Call:": "Llama:",
-  "Owner: add phone number": "Propietario: agregue el teléfono",
+  "Owner: add phone number": "818-492-8685",
+  "818-492-8685": "818-492-8685",
+  "Add photos (optional)": "Añadir fotos (opcional)",
+  "Choose photos from your files or gallery, or use your camera on a mobile device. Up to 3 images, 2 MB each.": "Elige fotos de tus archivos o galería, o usa la cámara en un dispositivo móvil. Hasta 3 imágenes, 2 MB cada una.",
   "Menu": "Menú",
   "Close": "Cerrar",
   "LOCAL": "LOCAL",
@@ -257,6 +260,10 @@ const applyLanguage = language => {
     if (translations[selected][key]) node.innerHTML = translations[selected][key];
   });
   document.querySelectorAll("[data-language]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.language === selected)));
+  const photoHelp = document.querySelector("#review-photo-help");
+  if (photoHelp) photoHelp.textContent = selected === "es"
+    ? "Elige fotos de tus archivos o galería, o usa la cámara en un dispositivo móvil. Hasta 3 imágenes, 2 MB cada una."
+    : "Choose photos from your files or gallery, or use your camera on a mobile device.";
   const form = document.querySelector("#review-form");
   if (form) {
     form.elements.rating.options[0].textContent = translations[selected].chooseStars;
@@ -317,7 +324,7 @@ if (reviewForm) {
     button.disabled = true;
     status.textContent = "";
     try {
-      const response = await fetch("/api/reviews", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: fields.get("name"), rating: Number(fields.get("rating")), text: fields.get("text") }) });
+      const response = await fetch("/api/reviews", { method: "POST", body: (() => { const payload = new FormData(); payload.set("name", fields.get("name")); payload.set("rating", fields.get("rating")); payload.set("text", fields.get("text")); for (const photo of fields.getAll("photos")) if (photo.size) payload.append("photos", photo); return payload; })() });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not submit your review.");
       reviewForm.reset();
