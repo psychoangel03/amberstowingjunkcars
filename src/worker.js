@@ -6,11 +6,30 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 const readJson = request => request.json().catch(() => null);
 const clean = (value, max = 1000) => typeof value === "string" ? value.trim().slice(0, max) : "";
 const inquiryTypes = new Set(["sell_car"]);
+const cleanReviewName = value => clean(value, 80);
+const cleanReviewText = value => clean(value, 1200);
 
 const routes = {
   "GET /api/health": async (request, env) => {
     await env.DB.prepare("SELECT COUNT(*) AS applied FROM _dev404_migrations").first();
     return json({ ok: true });
+  },
+  "GET /api/reviews": async (request, env) => {
+    const result = await env.DB.prepare("SELECT id, name, rating, review_text AS text, created_at FROM reviews ORDER BY created_at DESC, rowid DESC LIMIT 100").all();
+    return json({ reviews: result.results });
+  },
+  "POST /api/reviews": async (request, env) => {
+    const body = await readJson(request);
+    if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Send a valid review." }, 400);
+    const name = cleanReviewName(body.name);
+    const text = cleanReviewText(body.text);
+    const rating = Number(body.rating);
+    if (!name) return json({ error: "Please enter your name." }, 400);
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) return json({ error: "Choose a rating from 1 to 5 stars." }, 400);
+    if (text.length < 8) return json({ error: "Please write at least 8 characters." }, 400);
+    const review = await env.DB.prepare("INSERT INTO reviews (id, name, rating, review_text) VALUES (?, ?, ?, ?) RETURNING id, name, rating, review_text AS text, created_at")
+      .bind(crypto.randomUUID(), name, rating, text).first();
+    return json({ review }, 201);
   },
   "POST /api/inquiries": async (request, env) => {
     let body;
