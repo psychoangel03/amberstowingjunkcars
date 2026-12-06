@@ -129,7 +129,13 @@ const spanishCopy = {
   "Thanks! Your review has been published.": "¡Gracias! Tu opinión se publicó.", "Could not submit your review.": "No se pudo enviar tu opinión.",
   "LOS ANGELES · SAN FERNANDO": "LOS ÁNGELES · SAN FERNANDO", "SANTA BARBARA · SAN FRANCISCO": "SANTA BÁRBARA · SAN FRANCISCO",
   "Blue-gray pickup truck loaded onto a flatbed trailer": "Camioneta azul grisácea sobre un remolque de plataforma", "Light-colored hatchback with visible rear bumper scuffs": "Auto compacto claro con raspones visibles en el parachoques trasero", "Black car with significant front-end damage": "Auto negro con daños importantes en la parte delantera", "Cash for junk cars banner": "Anuncio de compra de autos chatarra", "Customer vehicle loaded for towing": "Vehículo de cliente cargado para remolque",
-  "Ambers Towing home": "Inicio de Ambers Towing", "Main navigation": "Navegación principal", "Language": "Idioma"
+  "Ambers Towing home": "Inicio de Ambers Towing", "Main navigation": "Navegación principal", "Language": "Idioma",
+  "JUNK CAR PICKUP": "RECOGIDA DE AUTOS CHATARRA", "LOCAL": "LOCAL", "JUNK CAR INQUIRIES": "CONSULTAS SOBRE AUTOS CHATARRA",
+  "Let’s talk about your": "Hablemos de tu", "California routes,": "Rutas de California,", "local conversations.": "atención local.",
+  "Tell us where to": "Dinos cómo", "reach you.": "contactarte.", "Ready to ask about a junk car?": "¿Listo para consultar sobre un auto chatarra?",
+  "Share your experience": "Comparte tu experiencia", "Choose stars": "Elige una calificación", "5 — Excellent": "5 — Excelente", "4 — Good": "4 — Buena", "3 — Okay": "3 — Regular", "2 — Poor": "2 — Mala", "1 — Very poor": "1 — Muy mala",
+  "Your contact details will be used to follow up on your junk-car inquiry.": "Usaremos tus datos de contacto para dar seguimiento a tu consulta sobre el auto chatarra.", "Submitting this form does not confirm a price or pickup.": "Enviar este formulario no confirma un precio ni la recogida.",
+  "Owner: add phone number": "Propietario: agregue el teléfono", "Phone number": "Número de teléfono", "Name": "Nombre", "CALL": "LLAMAR", "SERVICE AREA": "ÁREA DE SERVICIO"
 };
 
 const originalText = new WeakMap();
