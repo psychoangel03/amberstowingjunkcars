@@ -106,7 +106,7 @@ const spanishCopy = {
   "Junk car pickup inquiries": "Consultas para recoger autos chatarra", "Need to sell your": "¿Necesitas vender tu", "Sell Your Junk Car": "Vende tu auto chatarra",
   "Towing Assistance": "Asistencia de remolque", "Contact Us": "Contáctanos", "Here when you need a hand.": "Estamos aquí cuando necesitas ayuda.",
   "LOCAL": "LOCAL", "HELP": "AYUDA", "Share your name and number.": "Comparte tu nombre y teléfono.", "We’ll contact you about your inquiry.": "Te contactaremos sobre tu consulta.",
-  "JUNK CAR INQUIRIES": "CONSULTAS SOBRE AUTOS CHATARRA", "ONE STEP AT A TIME.": "PASO A PASO.", "JUNK CAR": "AUTO CHATARRA", "ASK US ABOUT": "PREGÚNTANOS SOBRE", "NEXT STEPS": "LOS SIGUIENTES PASOS",
+  "JUNK CAR INQUIRIES": "CONSULTAS SOBRE AUTOS CHATARRA", "ONE STEP AT A TIME.": "PASO A PASO.", "JUNK CAR": "AUTO CHATARRA", "ASK US ABOUT": "PREGÚNTANOS SOBRE", "NEXT STEPS": "LOS SIGUIENTES PASOS", "junk car.": "auto chatarra.", "junk car?": "auto chatarra?", "Need to sell your ": "¿Necesitas vender tu ",
   "Clear, simple, focused": "Claro, sencillo y enfocado", "Let’s talk about your": "Hablemos de tu", "We focus on inquiries from people looking to sell a junk car—not shopping for a vehicle.": "Nos enfocamos en consultas de personas que quieren vender un auto chatarra, no en buscar vehículos para comprar.",
   "01 / TELL US ABOUT IT": "01 / CUÉNTANOS", "Start with a quick inquiry.": "Comienza con una consulta breve.",
   "Leave your name and phone number. Ambers Towing will follow up to learn about your junk car and discuss possible next steps. Any price or pickup details can be discussed directly.": "Déjanos tu nombre y teléfono. Ambers Towing se comunicará contigo para conocer tu auto chatarra y conversar sobre los siguientes pasos. Los precios y detalles de recogida se pueden hablar directamente.",
@@ -129,9 +129,32 @@ const spanishCopy = {
   "Thanks! Your review has been published.": "¡Gracias! Tu opinión se publicó.", "Could not submit your review.": "No se pudo enviar tu opinión."
 };
 
+const originalText = new WeakMap();
 const applyLanguage = language => {
   const selected = language === "es" ? "es" : "en";
   document.documentElement.lang = selected;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+    const original = originalText.get(node);
+    if (selected === "en" || node.parentElement.closest("script,style,[aria-hidden='true'],[data-language],[data-i18n]")) {
+      node.nodeValue = original;
+      continue;
+    }
+    const translated = spanishCopy[original.trim()];
+    if (translated) {
+      const leading = original.match(/^\s*/)?.[0] || "";
+      const trailing = original.match(/\s*$/)?.[0] || "";
+      node.nodeValue = leading + translated + trailing;
+    } else {
+      node.nodeValue = original;
+    }
+  }
+  document.title = selected === "es" ? "Ambers Towing — Consultas sobre autos chatarra" : "Ambers Towing — Junk Car Pickup Inquiries";
+  document.querySelector('meta[name="description"]').content = selected === "es"
+    ? "Ambers Towing recibe consultas para vender autos chatarra. Servicio en Los Ángeles, San Fernando, Santa Bárbara y San Francisco."
+    : "Ambers Towing helps you inquire about selling your junk car. Serving Los Angeles, San Fernando, Santa Barbara, and San Francisco.";
   document.querySelectorAll("[data-i18n]").forEach(node => {
     const key = node.dataset.i18n;
     if (translations[selected][key]) node.innerHTML = translations[selected][key];
@@ -143,19 +166,6 @@ const applyLanguage = language => {
     form.elements.text.placeholder = translations[selected].shareExperience;
   }
   if (selected === "es") {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      if (node.parentElement.closest("script,style,[aria-hidden='true'],[data-language]")) continue;
-      if (node.parentElement.closest("[data-i18n]")) continue;
-      const original = node.nodeValue;
-      const translated = spanishCopy[original.trim()];
-      if (translated) {
-        const leading = original.match(/^\\s*/)?.[0] || "";
-        const trailing = original.match(/\\s*$/)?.[0] || "";
-        node.nodeValue = leading + translated + trailing;
-      }
-    }
     document.querySelectorAll("[data-i18n-aria-label]").forEach(node => {
       const key = node.dataset.i18nAriaLabel;
       const label = node.getAttribute("aria-label");
