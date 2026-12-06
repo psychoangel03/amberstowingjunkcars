@@ -302,7 +302,7 @@ const renderReviews = reviews => {
     reviewList.innerHTML = `<p class="review-empty">${document.documentElement.lang === "es" ? "Todavía no hay opiniones. Sé la primera persona en compartir la tuya." : "No reviews yet. Be the first to share your experience."}</p>`;
     return;
   }
-  reviewList.innerHTML = reviews.map(review => `<article class="review-card"><p class="review-stars" aria-label="${review.rating} ${document.documentElement.lang === "es" ? "de 5 estrellas" : "out of 5 stars"}">${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}</p><h3>${escapeHtml(review.name)}</h3><p>${escapeHtml(review.text)}</p></article>`).join("");
+  reviewList.innerHTML = reviews.map(review => `<article class="review-card"><p class="review-stars" aria-label="${review.rating} ${document.documentElement.lang === "es" ? "de 5 estrellas" : "out of 5 stars"}">${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}</p><h3>${escapeHtml(review.name)}</h3><p>${escapeHtml(review.text)}</p>${review.photos?.length ? `<div class="review-card-photos">${review.photos.map(photo => `<img src="${photo.dataUrl}" alt="${document.documentElement.lang === "es" ? "Foto adjunta a la opinión" : "Photo attached to review"}" loading="lazy">`).join("")}</div>` : ""}</article>`).join("");
 };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 const loadReviews = async () => {
