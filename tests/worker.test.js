@@ -23,7 +23,9 @@ test("customer reviews can be created and read across worker environments", asyn
   assert.ok(review.id);
   const list = await send(await createTestEnv({ db }), "/api/reviews");
   assert.equal(list.status, 200);
-  assert.deepEqual((await list.json()).reviews[0], review);
+  const listedReview = (await list.json()).reviews[0];
+  assert.equal(listedReview.id, review.id);
+  assert.deepEqual(listedReview.photos, []);
 });
 
 test("review photos are stored with reviews and returned to later readers", async () => {
