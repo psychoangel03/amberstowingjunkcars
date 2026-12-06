@@ -60,11 +60,24 @@ for (const form of forms) {
     delete status.dataset.state;
 
     try {
-      const response = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      let response;
+      if (isCarForm) {
+        const submission = new FormData(form);
+        for (const [key, value] of Object.entries(payload)) {
+          if (key === "vehicle") {
+            for (const [vehicleKey, vehicleValue] of Object.entries(value)) submission.set(vehicleKey, vehicleValue);
+          } else {
+            submission.set(key, value);
+          }
+        }
+        response = await fetch("/api/inquiries", { method: "POST", body: submission });
+      } else {
+        response = await fetch("/api/inquiries", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      }
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We couldn’t send that just now. Please try again.");
       form.reset();
