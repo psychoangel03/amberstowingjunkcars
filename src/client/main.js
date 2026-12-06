@@ -142,6 +142,38 @@ const applyLanguage = language => {
     form.elements.rating.options[0].textContent = translations[selected].chooseStars;
     form.elements.text.placeholder = translations[selected].shareExperience;
   }
+  if (selected === "es") {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement.closest("script,style,[aria-hidden='true'],[data-language]")) continue;
+      if (node.parentElement.closest("[data-i18n]")) continue;
+      const original = node.nodeValue;
+      const translated = spanishCopy[original.trim()];
+      if (translated) {
+        const leading = original.match(/^\\s*/)?.[0] || "";
+        const trailing = original.match(/\\s*$/)?.[0] || "";
+        node.nodeValue = leading + translated + trailing;
+      }
+    }
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(node => {
+      const key = node.dataset.i18nAriaLabel;
+      const label = node.getAttribute("aria-label");
+      if (!node.dataset.englishAriaLabel) node.dataset.englishAriaLabel = label;
+      node.setAttribute("aria-label", key === "mainNav" ? "Navegación principal" : key === "locationsLabel" ? "Ubicaciones de servicio: Los Ángeles, San Fernando, Santa Bárbara y San Francisco" : label);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(node => {
+      if (!node.dataset.englishPlaceholder) node.dataset.englishPlaceholder = node.placeholder;
+      node.placeholder = node.dataset.i18nPlaceholder === "namePlaceholder" ? "Nombre" : "Número de teléfono";
+    });
+  } else {
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(node => {
+      if (node.dataset.englishAriaLabel) node.setAttribute("aria-label", node.dataset.englishAriaLabel);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(node => {
+      if (node.dataset.englishPlaceholder) node.placeholder = node.dataset.englishPlaceholder;
+    });
+  }
   localStorage.setItem("ambers-language", selected);
 };
 
