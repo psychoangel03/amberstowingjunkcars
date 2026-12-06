@@ -73,10 +73,16 @@ const routes = {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, type, name, contact, created_at`)
       .bind(id, type, name, contact, message, ...values, preferredContact, preferredTime).first();
     if (photos.length) {
-      const photoStatements = await Promise.all(photos.map(async photo => env.DB.prepare(`INSERT INTO inquiry_photos
-        (id, inquiry_id, file_name, media_type, image_data) VALUES (?, ?, ?, ?, ?)`)
-        .bind(crypto.randomUUID(), id, clean(photo.name, 160) || "vehicle-photo", photo.type, new Uint8Array(await photo.arrayBuffer()))));
-      await env.DB.batch(photoStatements);
+      const statements = [env.DB.prepare(`INSERT INTO inquiries
+        (id, type, name, contact, message, vehicle_year, vehicle_make, vehicle_model, vehicle_mileage, vehicle_condition, preferred_contact, preferred_time)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(id, type, name, contact, message, ...values, preferredContact, preferredTime)];
+      for (const photo of photos) {
+        statements.push(env.DB.prepare(`INSERT INTO inquiry_photos
+          (id, inquiry_id, file_name, media_type, image_data) VALUES (?, ?, ?, ?, ?)`)
+          .bind(crypto.randomUUID(), id, clean(photo.name, 160) || "vehicle-photo", photo.type, new Uint8Array(await photo.arrayBuffer())));
+      }
+      await env.DB.batch(statements);
     }
     return json({ ok: true, inquiry, photoCount: photos.length }, 201);
   },
