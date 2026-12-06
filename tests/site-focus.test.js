@@ -13,11 +13,10 @@ test("site stays focused on junk-car inquiries with secondary related towing", (
   assert.doesNotMatch(html, /cars for sale|inventory to browse|new or used car/i);
 });
 
-test("sample reviews show names and star ratings with clear fictional labels", () => {
-  assert.match(html, /fictional placeholders for layout preview only/);
-  assert.match(html, /Sample review · Jordan M\./);
-  assert.match(html, /Sample review · Casey R\./);
-  assert.match(html, /★★★★★/);
-  assert.match(html, /★★★★☆/);
-  assert.match(html, /SAMPLE — NOT A REAL REVIEW/);
+test("customer reviews are writable and publicly listed without fabricated endorsements", () => {
+  assert.match(html, /id="review-list"/);
+  assert.match(html, /id="review-form"/);
+  assert.match(html, /name="rating"/);
+  assert.match(html, /name="text"/);
+  assert.doesNotMatch(html, /Sample review|fictional placeholders|SAMPLE — NOT A REAL REVIEW/);
 });
