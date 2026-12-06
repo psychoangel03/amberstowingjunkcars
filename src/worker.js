@@ -67,10 +67,8 @@ const routes = {
       }
     }
     const values = ["year", "make", "model", "mileage", "condition"].map(key => clean(String(vehicle[key] ?? ""), 120));
-    if (type === "sell_car" && (!values[0] || !values[1] || !values[2])) {
-      return json({ error: "Please include the vehicle year, make, and model." }, 400);
-    }
-    if (photos.length && type !== "sell_car") return json({ error: "Photos can only be attached to a car-sale inquiry." }, 400);
+
+    if (photos.length && type !== "sell_car") return json({ error: "Photos can only be attached to a junk-car inquiry." }, 400);
     const id = crypto.randomUUID();
     let inquiry;
     if (photos.length) {
