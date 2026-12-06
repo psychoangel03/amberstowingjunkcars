@@ -10,7 +10,8 @@ const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])
 const links = [...html.matchAll(/<a\b[^>]*href="#([^"]+)"[^>]*>/g)].map(match => match[1]);
 
 test("homepage explains the four business services and presents primary actions", () => {
-  assert.match(html, /Need a tow—or ready to\s*<em>sell your car\?/);
+  assert.match(html, /Need to sell your\s*<em>junk car\?/);
+  assert.match(html, /We pay same day cash—as low as \$250/);
   assert.match(html, /buys cars directly from their owners/);
   assert.match(html, /provides towing and accident assistance/);
   assert.match(html, /Ambers Towing sells cars too/);
