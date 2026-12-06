@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T05:53:07.773Z",
+  "milestones": [
+    {
+      "id": "m1",
+      "title": "Inquiry backend",
+      "goal": "Visitors' inquiry forms can securely submit validated leads that persist.",
+      "deliverables": [
+        "D1 inquiry migration",
+        "Validated inquiry API routes",
+        "API persistence and invalid-input tests"
+      ],
+      "acceptance": [
+        "Worker tests verify write/read persistence and reject invalid input",
+        "npm run build succeeds"
+      ],
+      "dependsOn": [],
+      "status": "pending"
+    },
+    {
+      "id": "m2",
+      "title": "Brand and conversion website",
+      "goal": "Visitors can understand services and reach the correct inquiry form from a polished responsive page.",
+      "deliverables": [
+        "DESIGN.md brand system",
+        "Homepage, services and contact content",
+        "Responsive handmade-inspired visuals and motion",
+        "Distinct inquiry forms with success/error states"
+      ],
+      "acceptance": [
+        "Build succeeds",
+        "Tests pass",
+        "Navigation and all conversion actions lead to appropriate sections/forms"
+      ],
+      "dependsOn": [
+        "m1"
+      ],
+      "status": "pending"
+    }
+  ]
+}
