@@ -24,7 +24,11 @@ const routes = {
       } catch {
         return json({ error: "Send a valid inquiry form." }, 400);
       }
-      body = Object.fromEntries(["type", "name", "contact", "message", "preferredContact", "preferredTime", "year", "make", "model", "mileage", "condition"].map(key => [key, form.get(key)]));
+      const textFields = ["type", "name", "contact", "message", "preferredContact", "preferredTime", "year", "make", "model", "mileage", "condition"];
+      body = Object.fromEntries(textFields.map(key => {
+        const value = form.get(key);
+        return [key, value === null ? "" : value];
+      }));
       body.vehicle = { year: body.year, make: body.make, model: body.model, mileage: body.mileage, condition: body.condition };
       photos = form.getAll("photos").filter(value => typeof value !== "string" && value.size > 0);
       for (const key of ["type", "name", "contact", "message", "preferredContact", "preferredTime", "year", "make", "model", "mileage", "condition"]) {
