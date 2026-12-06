@@ -41,6 +41,9 @@ test("car sale and contact forms collect appropriate details with accessible sta
   }
   assert.match(html, /<form class="inquiry-form reveal" data-form-type="sell_car" id="car-form">/);
   assert.match(html, /name="type"/);
+  assert.match(html, /name="photos" type="file" accept="image\/jpeg,image\/png,image\/webp" multiple/);
+  assert.match(html, /optional, up to 3 images · 2 MB each/);
+  assert.match(client, /new FormData\(form\)/);
   assert.match(html, /aria-live="polite"/);
   assert.match(client, /fetch\("\/api\/inquiries"/);
   assert.match(client, /Thanks for reaching out/);
