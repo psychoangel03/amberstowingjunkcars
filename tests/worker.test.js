@@ -26,6 +26,50 @@ test("customer reviews can be created and read across worker environments", asyn
   assert.deepEqual((await list.json()).reviews[0], review);
 });
 
+test("review photos are stored with reviews and returned to later readers", async () => {
+  const db = createD1();
+  const env = await createTestEnv({ db });
+  const form = new FormData();
+  form.set("name", "Riley Park");
+  form.set("rating", "5");
+  form.set("text", "Helpful and clear communication.");
+  form.append("photos", new File([new Uint8Array([137, 80, 78, 71])], "review.png", { type: "image/png" }));
+  const created = await send(env, "/api/reviews", { method: "POST", body: form });
+  assert.equal(created.status, 201);
+  const result = await created.json();
+  assert.equal(result.photoCount, 1);
+  const persisted = await db.prepare("SELECT review_id, file_name, media_type, image_data FROM review_photos WHERE review_id = ?").bind(result.review.id).first();
+  assert.equal(persisted.review_id, result.review.id);
+  assert.equal(persisted.file_name, "review.png");
+  assert.equal(persisted.media_type, "image/png");
+  assert.deepEqual(persisted.image_data, [137, 80, 78, 71]);
+  const later = await send(await createTestEnv({ db }), "/api/reviews");
+  const review = (await later.json()).reviews[0];
+  assert.equal(review.id, result.review.id);
+  assert.equal(review.photos.length, 1);
+  assert.match(review.photos[0].dataUrl, /^data:image\/png;base64,/);
+});
+
+test("review photos reject unsupported formats and oversized uploads", async () => {
+  const env = await createTestEnv();
+  const unsupported = new FormData();
+  unsupported.set("name", "Casey");
+  unsupported.set("rating", "4");
+  unsupported.set("text", "A sufficiently long review.");
+  unsupported.append("photos", new File(["image"], "image.gif", { type: "image/gif" }));
+  const invalidType = await send(env, "/api/reviews", { method: "POST", body: unsupported });
+  assert.equal(invalidType.status, 400);
+  const tooLarge = new FormData();
+  tooLarge.set("name", "Casey");
+  tooLarge.set("rating", "4");
+  tooLarge.set("text", "A sufficiently long review.");
+  tooLarge.append("photos", new File([new Uint8Array(2 * 1024 * 1024 + 1)], "large.png", { type: "image/png" }));
+  const oversized = await send(env, "/api/reviews", { method: "POST", body: tooLarge });
+  assert.equal(oversized.status, 400);
+  assert.equal(await env.DB.prepare("SELECT COUNT(*) AS count FROM reviews").first("count"), 0);
+  assert.equal(await env.DB.prepare("SELECT COUNT(*) AS count FROM review_photos").first("count"), 0);
+});
+
 test("invalid reviews return 400 and are not persisted", async () => {
   const env = await createTestEnv();
   for (const body of [
