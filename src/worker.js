@@ -63,7 +63,7 @@ const routes = {
     for (const photo of photos) statements.push(env.DB.prepare("INSERT INTO review_photos (id, review_id, file_name, media_type, image_data) VALUES (?, ?, ?, ?, ?)").bind(crypto.randomUUID(), id, clean(photo.name, 160) || "review-photo", photo.type, new Uint8Array(await photo.arrayBuffer())));
     await env.DB.batch(statements);
     const review = await env.DB.prepare("SELECT id, name, rating, review_text AS text, created_at FROM reviews WHERE id = ?").bind(id).first();
-    return json({ review, photoCount: photos.length }, 201);
+    return json({ review: { ...review, photos: [] }, photoCount: photos.length }, 201);
   },
   "POST /api/inquiries": async (request, env) => {
     let body;
