@@ -32,6 +32,31 @@ test("all in-page links resolve and navigation offers the core actions", () => {
   assert.match(html, /href="#contact"[^>]*>Contact/);
 });
 
+test("visible social section links TikTok and Facebook icons and labels to supplied destinations", () => {
+  assert.match(html, /<section class="social-section section-wrap" id="socials"/);
+  const socialLink = className => {
+    const start = html.indexOf(`class="social-link ${className}"`);
+    assert.notEqual(start, -1, `${className} anchor exists`);
+    const end = html.indexOf("</a>", start);
+    assert.notEqual(end, -1, `${className} anchor closes`);
+    return html.slice(start, end);
+  };
+
+  const tiktok = socialLink("social-tiktok");
+  assert.match(tiktok, /href="https:\/\/www\.tiktok\.com\/@cubbys\.77\?is_from_webapp=1&amp;sender_device=pc"/);
+  assert.match(tiktok, /<svg\b/);
+  assert.match(tiktok, /<strong>@cubbys\.77<\/strong>/);
+  assert.match(tiktok, /target="_blank"/);
+  assert.match(tiktok, /rel="noopener noreferrer"/);
+
+  const facebook = socialLink("social-facebook");
+  assert.match(facebook, /href="https:\/\/fb\.watch\/Lm3FfsDYiJ\/"/);
+  assert.match(facebook, /<svg\b/);
+  assert.match(facebook, /<strong>Ambers Towing<\/strong>/);
+  assert.match(facebook, /target="_blank"/);
+  assert.match(facebook, /rel="noopener noreferrer"/);
+});
+
 test("contact form asks only for name and phone and submits a junk-car inquiry", () => {
   const form = html.match(/<form class="inquiry-form contact-form reveal"[\s\S]*?<\/form>/)?.[0];
   assert.ok(form, "contact inquiry form exists");
