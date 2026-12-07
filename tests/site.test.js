@@ -21,6 +21,7 @@ test("homepage is focused on junk-car inquiries and related towing only", () => 
   assert.match(html, /San Francisco/);
   assert.match(html, /\/images\/IMG_6836\.jpeg/);
   assert.doesNotMatch(html, /accident assistance|cars for sale|new or used/i);
+  assert.match(html, /As low as \$500!/);
   assert.doesNotMatch(html, /24\/7|free pickup|instant offer|same day cash|\$250/i);
 });
 
@@ -50,9 +51,9 @@ test("visible social section links TikTok and Facebook icons and labels to suppl
   assert.match(tiktok, /rel="noopener noreferrer"/);
 
   const facebook = socialLink("social-facebook");
-  assert.match(facebook, /href="https:\/\/fb\.watch\/Lm3FfsDYiJ\/"/);
+  assert.match(facebook, /href="https:\/\/www\.facebook\.com\/omar\.corona\.9465177"/);
   assert.match(facebook, /<svg\b/);
-  assert.match(facebook, /<strong>Ambers Towing<\/strong>/);
+  assert.match(facebook, /<strong>@omar\.corona\.9465177<\/strong>/);
   assert.match(facebook, /target="_blank"/);
   assert.match(facebook, /rel="noopener noreferrer"/);
 });
