@@ -345,6 +345,20 @@ if (reviewForm) {
 }
 loadReviews();
 
+// Slowly cross-fade the homepage vehicle photos, starting with the white tow truck.
+const heroSlides = [...document.querySelectorAll(".hero-slideshow .hero-slide")];
+if (heroSlides.length > 1) {
+  let activeSlide = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!reducedMotion.matches) {
+    window.setInterval(() => {
+      heroSlides[activeSlide].classList.remove("is-active");
+      activeSlide = (activeSlide + 1) % heroSlides.length;
+      heroSlides[activeSlide].classList.add("is-active");
+    }, 6500);
+  }
+}
+
 document.querySelector("[data-year]").textContent = String(new Date().getFullYear());
 
 fetch("/api/health", { headers: { accept: "application/json" } }).catch(() => {
