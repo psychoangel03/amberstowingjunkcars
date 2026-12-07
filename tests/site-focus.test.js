@@ -13,6 +13,13 @@ test("site stays focused on junk-car inquiries with secondary related towing", (
   assert.doesNotMatch(html, /cars for sale|inventory to browse|new or used car/i);
 });
 
+test("Facebook social link opens the supplied profile and displays its username", () => {
+  const facebook = html.match(/<a class="social-link social-facebook"[\\s\\S]*?<\\/a>/)?.[0];
+  assert.ok(facebook, "Facebook social link exists");
+  assert.match(facebook, /href="https:\\/\\/www\\.facebook\\.com\\/omar\\.corona\\.9465177"/);
+  assert.match(facebook, /<strong>@omar\\.corona\\.9465177<\\/strong>/);
+});
+
 test("customer reviews are writable and publicly listed without fabricated endorsements", () => {
   assert.match(html, /id="review-list"/);
   assert.match(html, /id="review-form"/);
