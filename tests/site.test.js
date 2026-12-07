@@ -10,7 +10,7 @@ const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])
 const links = [...html.matchAll(/<a\b[^>]*href="#([^"]+)"[^>]*>/g)].map(match => match[1]);
 
 test("homepage is focused on junk-car inquiries and related towing only", () => {
-  assert.match(html, /Need to sell your\s*<em>junk car\?/);
+  assert.match(html, /Need to Sell your junk car\? We pay cash \$200-\$500!/);
   assert.match(html, /junk-car inquiries and related towing assistance/);
   assert.match(html, /Sell Your Junk Car/);
   assert.match(html, /Towing Assistance/);
@@ -21,8 +21,8 @@ test("homepage is focused on junk-car inquiries and related towing only", () => 
   assert.match(html, /San Francisco/);
   assert.match(html, /\/images\/IMG_6836\.jpeg/);
   assert.doesNotMatch(html, /accident assistance|cars for sale|new or used/i);
-  assert.match(html, /As low as \$500!/);
-  assert.doesNotMatch(html, /24\/7|free pickup|instant offer|same day cash|\$250/i);
+  assert.match(html, /Need to Sell your junk car\? We pay cash \$200-\$500!/);
+  assert.doesNotMatch(html, /24\/7|free pickup|instant offer|same day cash|\$250|As low as \$500!/i);
 });
 
 test("all in-page links resolve and navigation offers the core actions", () => {
