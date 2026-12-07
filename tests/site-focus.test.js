@@ -6,7 +6,7 @@ const html = await readFile(new URL("../public/index.html", import.meta.url), "u
 
 test("site stays focused on junk-car inquiries with secondary related towing", () => {
   assert.match(html, /Junk car pickup inquiries/);
-  assert.match(html, /Need to sell your\s*<em>junk car\?/);
+  assert.match(html, /Need to Sell your junk car\? We pay cash \$200-\$500!/);
   assert.match(html, /RELATED TOWING HELP/);
   assert.match(html, /Towing assistance is available for junk-car inquiries/);
   assert.doesNotMatch(html, /accident assistance/i);
