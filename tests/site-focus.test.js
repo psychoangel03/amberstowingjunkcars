@@ -14,10 +14,12 @@ test("site stays focused on junk-car inquiries with secondary related towing", (
 });
 
 test("Facebook social link opens the supplied profile and displays its username", () => {
-  const facebook = html.match(/<a class="social-link social-facebook"[\\s\\S]*?<\\/a>/)?.[0];
-  assert.ok(facebook, "Facebook social link exists");
-  assert.match(facebook, /href="https:\\/\\/www\\.facebook\\.com\\/omar\\.corona\\.9465177"/);
-  assert.match(facebook, /<strong>@omar\\.corona\\.9465177<\\/strong>/);
+  const start = html.indexOf('class="social-link social-facebook"');
+  assert.notEqual(start, -1, "Facebook social link exists");
+  const end = html.indexOf("</a>", start);
+  const facebook = html.slice(start, end);
+  assert.ok(facebook.includes('href="https://www.facebook.com/omar.corona.9465177"'));
+  assert.ok(facebook.includes("<strong>@omar.corona.9465177</strong>"));
 });
 
 test("customer reviews are writable and publicly listed without fabricated endorsements", () => {
