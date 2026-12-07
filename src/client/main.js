@@ -88,7 +88,7 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 
 const translations = {
   en: {
-    headline: 'Need to sell your <em>junk car?</em>',
+    headline: 'Need to Sell your junk car? We pay cash $200+ !',
     hero: 'Ambers Towing helps owners with junk-car inquiries and related towing assistance. Tell us about your car and we’ll follow up to discuss next steps. <strong>Se Habla Espanol</strong>',
     reviewEyebrow: "Customer reviews", reviewTitle: 'Your experience, <em>in your words.</em>',
     reviewIntro: "Have you worked with Ambers Towing on a junk-car inquiry? Share an honest review to help neighbors know what to expect.",
@@ -96,7 +96,7 @@ const translations = {
     chooseStars: "Choose stars", shareExperience: "Share your experience"
   },
   es: {
-    headline: '¿Necesitas vender tu <em>auto chatarra?</em>',
+    headline: '¿Necesitas vender tu auto chatarra? ¡Pagamos en efectivo desde $200!',
     hero: 'Ambers Towing ayuda a propietarios con consultas sobre autos chatarra y asistencia de remolque relacionada. Cuéntanos sobre tu auto y te contactaremos para hablar de los siguientes pasos. <strong>Se Habla Espanol</strong>',
     reviewEyebrow: "Opiniones de clientes", reviewTitle: 'Tu experiencia, <em>con tus palabras.</em>',
     reviewIntro: "¿Contactaste a Ambers Towing por un auto chatarra? Comparte una opinión honesta para ayudar a nuestra comunidad.",
