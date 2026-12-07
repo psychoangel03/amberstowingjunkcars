@@ -10,7 +10,9 @@ const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])
 const links = [...html.matchAll(/<a\b[^>]*href="#([^"]+)"[^>]*>/g)].map(match => match[1]);
 
 test("homepage is focused on junk-car inquiries and related towing only", () => {
+  const requestedHeadline = "Need to Sell your junk car? We pay cash $200+ !";
   assert.match(html, /Need to Sell your junk car\? We pay cash \$200\+ !/);
+  assert.ok(client.includes(`headline: '${requestedHeadline}'`), "English language-switcher headline matches homepage");
   assert.match(html, /junk-car inquiries and related towing assistance/);
   assert.match(html, /Sell Your Junk Car/);
   assert.match(html, /Towing Assistance/);
