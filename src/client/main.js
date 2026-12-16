@@ -245,7 +245,7 @@ const applyLanguage = language => {
   }
   document.title = selected === "es" ? "Ambers Towing — Consultas sobre autos chatarra" : "Ambers Towing — Junk Car Pickup Inquiries";
   document.querySelector('meta[name="description"]').content = selected === "es"
-    ? "Ambers Towing recibe consultas para vender autos chatarra. Servicio en Los Ángeles, San Fernando, Santa Bárbara y San Francisco."
+    ? "Ambers Towing recibe consultas para vender autos chatarra. Servicio en Los Ángeles, Lancaster, San Fernando y San Francisco."
     : "Ambers Towing helps you inquire about selling your junk car. Serving Los Angeles, Lancaster, San Fernando, and San Francisco.";
   const translatedAttributes = { alt: spanishCopy, "aria-label": spanishCopy, placeholder: spanishCopy, title: spanishCopy };
   for (const [attribute, dictionary] of Object.entries(translatedAttributes)) {
@@ -276,7 +276,7 @@ const applyLanguage = language => {
       const key = node.dataset.i18nAriaLabel;
       const label = node.getAttribute("aria-label");
       if (!node.dataset.englishAriaLabel) node.dataset.englishAriaLabel = label;
-      node.setAttribute("aria-label", key === "mainNav" ? "Navegación principal" : key === "locationsLabel" ? "Ubicaciones de servicio: Los Ángeles, San Fernando, Santa Bárbara y San Francisco" : label);
+      node.setAttribute("aria-label", key === "mainNav" ? "Navegación principal" : key === "locationsLabel" ? "Ubicaciones de servicio: Los Ángeles, Lancaster, San Fernando y San Francisco" : label);
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(node => {
       if (!node.dataset.englishPlaceholder) node.dataset.englishPlaceholder = node.placeholder;
