@@ -11,7 +11,8 @@ test('work-truck caption uses supplied Ambers Towing logo sized to fit', async (
   assert.ok(caption, 'hero work-truck caption exists');
   assert.match(caption, /<img class="caption-logo" src="\/images\/97C3F823-24EA-4A9D-B4BA-84263463D9E5\.png" alt="Ambers Towing logo"><span>OUR WORK TRUCKS<br><b>READY TO HELP\.<\/b><\/span>/);
   assert.doesNotMatch(caption, /caption-mark|boxed A/);
-  assert.match(css, /\.caption-logo\{display:block;flex:0 0 108px;width:108px;height:42px;max-width:108px;object-fit:contain;object-position:center;/);
+  assert.match(css, /\.caption-logo\{display:block;flex:0 0 152px;width:152px;height:60px;max-width:152px;object-fit:contain;object-position:center;/);
+  assert.match(css, /\.image-frame\.hero-work-trucks\{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax\(0,1fr\) 72px;/);
   assert.match(css, /\.image-frame\.hero-work-trucks\{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax\(0,1fr\) 56px;/);
   assert.match(css, /\.image-caption\{position:static;[^}]*grid-column:1\/-1;grid-row:2;/);
   assert.match(css, /\.image-frame\.hero-work-trucks:after\{display:none/);
