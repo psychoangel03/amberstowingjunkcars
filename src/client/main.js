@@ -178,10 +178,10 @@ const spanishCopy = {
   "Ask about towing": "Consulta sobre remolque",
   "03 / LOCAL SERVICE": "03 / SERVICIO LOCAL",
   "Service across California.": "Servicio en California.",
-  "We take junk-car inquiries from Los Angeles, San Fernando, Santa Barbara, and San Francisco. Contact us to discuss service for your location.": "Recibimos consultas sobre autos chatarra de Los Ángeles, San Fernando, Santa Bárbara y San Francisco. Contáctanos para conversar sobre el servicio en tu zona.",
+  "We take junk-car inquiries from Los Angeles, Lancaster, San Fernando, and San Francisco. Contact us to discuss service for your location.": "Recibimos consultas sobre autos chatarra de Los Ángeles, Lancaster, San Fernando y San Francisco. Contáctanos para conversar sobre el servicio en tu zona.",
   "Check your location": "Consulta sobre tu ubicación",
   "Our service area": "Nuestra área de servicio",
-  "Junk-car inquiries welcome from Los Angeles to Santa Barbara, San Fernando, and San Francisco. Share where the vehicle is and we’ll follow up about next steps.": "Recibimos consultas sobre autos chatarra de Los Ángeles a Santa Bárbara, San Fernando y San Francisco. Dinos dónde está el vehículo y te contactaremos para hablar de los siguientes pasos.",
+  "Junk-car inquiries welcome from Los Angeles to Lancaster, San Fernando, and San Francisco. Share where the vehicle is and we’ll follow up about next steps.": "Recibimos consultas sobre autos chatarra de Los Ángeles a Lancaster, San Fernando y San Francisco. Dinos dónde está el vehículo y te contactaremos para hablar de los siguientes pasos.",
   "Ask about your location": "Consulta sobre tu ubicación",
   "Loading reviews…": "Cargando opiniones…",
   "Your name": "Tu nombre",
@@ -189,7 +189,7 @@ const spanishCopy = {
   "Your review": "Tu opinión",
   "A real person is the next step": "El siguiente paso es hablar con una persona",
   "Send your name and phone number for a junk-car inquiry. Ambers Towing will follow up to learn about the vehicle and discuss next steps. Submitting this form does not confirm a price or pickup.": "Envíanos tu nombre y teléfono para una consulta sobre un auto chatarra. Ambers Towing se comunicará contigo para conocer el vehículo y conversar sobre los siguientes pasos. Enviar este formulario no confirma un precio ni la recogida.",
-  "Los Angeles · San Fernando · Santa Barbara · San Francisco": "Los Ángeles · San Fernando · Santa Bárbara · San Francisco",
+  "Los Angeles · Lancaster · San Fernando · San Francisco": "Los Ángeles · Lancaster · San Fernando · San Francisco",
   "Replace the phone placeholder with Ambers Towing’s confirmed business number before publishing.": "Antes de publicar, reemplaza el teléfono provisional con el número comercial confirmado de Ambers Towing.",
   "JUNK CAR INQUIRY": "CONSULTA SOBRE AUTO CHATARRA",
   "01 / 01": "01 / 01",
@@ -246,7 +246,7 @@ const applyLanguage = language => {
   document.title = selected === "es" ? "Ambers Towing — Consultas sobre autos chatarra" : "Ambers Towing — Junk Car Pickup Inquiries";
   document.querySelector('meta[name="description"]').content = selected === "es"
     ? "Ambers Towing recibe consultas para vender autos chatarra. Servicio en Los Ángeles, San Fernando, Santa Bárbara y San Francisco."
-    : "Ambers Towing helps you inquire about selling your junk car. Serving Los Angeles, San Fernando, Santa Barbara, and San Francisco.";
+    : "Ambers Towing helps you inquire about selling your junk car. Serving Los Angeles, Lancaster, San Fernando, and San Francisco.";
   const translatedAttributes = { alt: spanishCopy, "aria-label": spanishCopy, placeholder: spanishCopy, title: spanishCopy };
   for (const [attribute, dictionary] of Object.entries(translatedAttributes)) {
     document.querySelectorAll(`[${attribute}]`).forEach(node => {
@@ -346,18 +346,7 @@ if (reviewForm) {
 loadReviews();
 
 // Slowly cross-fade the homepage vehicle photos, starting with the white tow truck.
-const heroSlides = [...document.querySelectorAll(".hero-slideshow .hero-slide")];
-if (heroSlides.length > 1) {
-  let activeSlide = 0;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!reducedMotion.matches) {
-    window.setInterval(() => {
-      heroSlides[activeSlide].classList.remove("is-active");
-      activeSlide = (activeSlide + 1) % heroSlides.length;
-      heroSlides[activeSlide].classList.add("is-active");
-    }, 6500);
-  }
-}
+
 
 document.querySelector("[data-year]").textContent = String(new Date().getFullYear());
 
