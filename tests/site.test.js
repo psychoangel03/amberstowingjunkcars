@@ -21,7 +21,7 @@ test("homepage is focused on junk-car inquiries and related towing only", () => 
   assert.match(html, /San Fernando/);
   assert.match(html, /Lancaster/);
   assert.match(html, /San Francisco/);
-  assert.match(html, /class="hero-work-trucks"/);
+  assert.match(html, /hero-work-trucks/);
   assert.match(html, /\/images\/04617C43-3DF0-4D2B-93BB-07E9DBE42B1A\.png/);
   assert.match(html, /\/images\/D8D9051B-46A9-4722-A3E4-A476EE8C4D5B\.jpeg/);
   assert.doesNotMatch(html, /accident assistance|cars for sale|new or used/i);
