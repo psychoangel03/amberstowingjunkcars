@@ -20,6 +20,9 @@ test("homepage is focused on junk-car inquiries and related towing only", () => 
   assert.match(html, /Los Angeles/);
   assert.match(html, /San Fernando/);
   assert.match(html, /Lancaster/);
+  assert.match(client, /Ambers Towing recibe consultas para vender autos chatarra\. Servicio en Los Ángeles, Lancaster, San Fernando y San Francisco\./);
+  assert.match(client, /Ubicaciones de servicio: Los Ángeles, Lancaster, San Fernando y San Francisco/);
+  assert.doesNotMatch(client, /Santa Bárbara|Santa Barbara/);
   assert.match(html, /San Francisco/);
   assert.match(html, /hero-work-trucks/);
   assert.match(html, /\/images\/04617C43-3DF0-4D2B-93BB-07E9DBE42B1A\.png/);
