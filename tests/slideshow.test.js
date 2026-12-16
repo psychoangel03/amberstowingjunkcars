@@ -7,6 +7,7 @@ const read = path => readFile(new URL(path, import.meta.url), "utf8");
 test("homepage hero showcases both supplied work truck photos beside the headline", async () => {
   const html = await read("../public/index.html");
   const css = await read("../public/styles.css");
+  assert.doesNotMatch(html, /hero-slideshow|hero-slide/, "the old homepage slideshow is removed");
   const hero = html.match(/<div class="image-frame hero-work-trucks">([\s\S]*?)<div class="image-caption">/);
   assert.ok(hero, "work truck photo panel appears in the homepage hero");
   const photos = [...hero[1].matchAll(/<img\b[^>]*src="([^"]+)"[^>]*alt="([^"]+)"/g)];
