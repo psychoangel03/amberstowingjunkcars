@@ -19,9 +19,9 @@ test("homepage is focused on junk-car inquiries and related towing only", () => 
   assert.match(html, /Contact Us/);
   assert.match(html, /Los Angeles/);
   assert.match(html, /San Fernando/);
-  assert.match(html, /Santa Barbara/);
+  assert.match(html, /Lancaster/);
   assert.match(html, /San Francisco/);
-  assert.match(html, /\/images\/IMG_6836\.jpeg/);
+  assert.match(html, /class="hero-work-trucks"[\s\S]*?\/images\/04617C43-3DF0-4D2B-93BB-07E9DBE42B1A\.png[\s\S]*?\/images\/D8D9051B-46A9-4722-A3E4-A476EE8C4D5B\.jpeg/);
   assert.doesNotMatch(html, /accident assistance|cars for sale|new or used/i);
   assert.match(html, /Need to Sell your junk car\? We pay cash \$200\+ !/);
   assert.doesNotMatch(html, /24\/7|free pickup|instant offer|same day cash|\$250|As low as \$500!/i);
